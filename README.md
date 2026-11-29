@@ -96,7 +96,8 @@ bo wprowadzają w błąd pozostałych uczestników zajęć i kolejne roczniki.
 ## Oświadczenie autorów i licencja
 
 Aby materiały mogły być bezpiecznie używane i rozwijane, każdy pull request musi zawierać oświadczenie autorów
-(szablon pojawia się automatycznie w opisie PR). Jego treść:
+(szablon pojawia się automatycznie w opisie PR). Pull request otwiera osoba działająca za zgodą wszystkich
+współautorów. Treść oświadczenia:
 
 1. Jesteśmy autorami przesyłanych materiałów. Z cudzych utworów korzystamy wyłącznie w sposób zgodny z prawem
    (cytat, link, utwór udostępniony na licencji pozwalającej na dalsze rozpowszechnianie) i wskazujemy źródła.
@@ -108,6 +109,21 @@ Aby materiały mogły być bezpiecznie używane i rozwijane, każdy pull request
    Historia zmian jest przechowywana przez system kontroli wersji.
 5. Materiały udostępniamy na licencji [Creative Commons Uznanie autorstwa — Na tych samych warunkach 4.0
    (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.pl).
+
+Licencja CC BY-SA 4.0 pozwala każdemu kopiować, modyfikować, łączyć i rozpowszechniać materiały (także w innych
+kursach), pod warunkiem wskazania autorstwa i udostępniania opracowań na tych samych warunkach.
+
+### Dodatkowa, dobrowolna zgoda na użycie w kursie publicznym
+
+Prowadzący może w przyszłości przygotować publicznie dostępny kurs zaawansowanego C++ na zewnętrznej platformie
+edukacyjnej, w oparciu o najlepsze materiały, zadania i pomysły z kolejnych edycji zajęć. Platformy te mogą
+wymagać innej licencji niż CC BY-SA 4.0. Dlatego szablon PR zawiera **opcjonalne** pole, którym autorzy mogą
+dodatkowo zezwolić na wykorzystanie swoich materiałów (w całości lub w części, także w niezmienionej formie)
+w takim kursie, na warunkach licencji wymaganych przez platformę i z zachowaniem informacji o autorstwie.
+
+Zgoda jest w pełni dobrowolna. Jej brak nie wpływa na ocenę ani na włączenie pull requesta; materiały pozostają
+wtedy wyłącznie na licencji CC BY-SA 4.0. Pomysły (np. koncepcja zadania) nie podlegają ochronie prawnoautorskiej,
+więc ta zgoda dotyczy tylko przejmowania gotowych tekstów, kodu i pytań quizu.
 
 Autorstwo można wskazać loginem GitHub lub, według uznania, imieniem i nazwiskiem w nagłówku pliku z materiałami.
 Jest to opcjonalne, ale historia commitów i tak zachowa informację o autorach.
@@ -140,5 +156,7 @@ Zagadnień jest 16, a zajęć laboratoryjnych 14, dlatego część zajęć obejm
 
 ## Licencja
 
-Treści w tym repozytorium są udostępniane na licencji CC BY-SA 4.0 (pełny tekst w pliku `LICENSE`),
+Treści w tym repozytorium są udostępniane na licencji
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pl) (pełny tekst w pliku `LICENSE`),
 chyba że w danym katalogu zaznaczono inaczej i wynika to z licencji użytych źródeł.
+Autorzy mogą dodatkowo udzielić zgody opisanej w sekcji „Dodatkowa, dobrowolna zgoda na użycie w kursie publicznym".
