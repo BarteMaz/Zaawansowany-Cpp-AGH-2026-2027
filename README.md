@@ -1,78 +1,5 @@
 # Podstawy zaawansowanego C++ — AGH 2026/2027
 
-Materiały przygotowywane przez studentów w ramach zajęć **Podstawy zaawansowanego C++** na Wydziale Elektrotechniki,
-Automatyki, Informatyki i Inżynierii Biomedycznej AGH, kierunek **Informatyka i Systemy Inteligentne**
-(rok akademicki 2026/2027). Jest to przedmiot kontynuacyjny nauki C++ po semestrze języka C++ (kurs podstawowy) oraz po semestrze języka C.
-
-## Cel przedmiotu
-
-Przedmiot ma za zadanie stworzyć okazje pod bycie seniorem programowania z C++, czyli:
-- nie dostajemy materiałów na tacy, sami szukamy informacji, czyli każdy uczestnik musi:
-   - przygotować materiały z danego zagadnienia
-   - przygotować zadania z innego zagadnienia
-   - przygotować quiz ABCD z innego zagadnienia
-- mamy zostać specjalistami ("seniorami") w danej dziedzinie (w tym wypadku dla określonych zagadnień) i pomóc "juniorom" w wykonaniu zadań tak aby zrozumieli co robią
-- C++ się dynamicznie rozwija, nowe standardy rozszerzają sam język C++ a także bibliotekę standardową - nie wystarczy się nauczyć C++, trzeba jeszcze **nauczyć się uczyć** na własną rękę i nadążać aby nie zostać "dinozaurem"
-
-
-## Jak przygotować i oddać materiały
-
-Każda grupa przygotowuje **jeden komplet materiałów** do zajęć laboratoryjnych i quizu sprawdzającego
-obecność/motywację do lektury. Materiały trafiają do repozytorium **wyłącznie przez pull requesty**.
-
-### Struktura katalogów
-
-```
-grupa-<N>/<nr-materiału>_<nazwa-materialu-po-angielsku>
-```
-
-Przykład dla roku akademickiego 2026/2027, grupa 1:
-
-```
-grupa-1/1_modules
-```
-
-- `<nazwa-materialu-po-angielsku>` – należy to wziąć z tabelki poniżej:
-
-
-## Program zajęć — sekcje i materiały
-
-| Lp. | Sekcja | Tematy | Grupa | Materiały |
-|----:|--------|--------|------:|-----------|
-| 1 | Moduły i organizacja kodu | Moduły C++, zarządzanie zależnościami, `import` | 1 | _brak — oczekuje na PR_ |
-| 2 | Czas i literały | `std::chrono`, własne literały znakowe | 1 | _brak — oczekuje na PR_ |
-| 3 | Szablony — podstawy zaawansowane | Variadic templates, fold expressions | 2 | _brak — oczekuje na PR_ |
-| 4 | Metaprogramowanie | `type_traits`, SFINAE, `if constexpr`, perfect forwarding | 2 | _brak — oczekuje na PR_ |
-| 5 | Concepts i ranges | Concepts, `std::ranges`, algorytmy i widoki | 3 | _brak — oczekuje na PR_ |
-| 6 | Warianty i obsługa błędów | `std::variant`, `std::expected`, wyjątki | 3 | _brak — oczekuje na PR_ |
-| 7 | Programowanie funkcyjne | Lambda (generyczne), funktory, `std::bind`, algorytmy funkcyjne | 4 | _brak — oczekuje na PR_ |
-| 8 | Pamięć i operatory | Inteligentne wskaźniki, wyjątki własne, operator porównania | 4 | _brak — oczekuje na PR_ |
-| 9 | Testy jednostkowe | Frameworki testowe, GoogleTest, pisanie testów | 4 | _brak — oczekuje na PR_ |
-
-### Zasady pull requestów
-
-1. Utwórz **osobny branch** dla swojego materiału, np. `grupa-1/moduly`.
-2. Dodaj **jeden plik `.md`** do katalogu swojej grupy (jeden temat = jeden plik).
-3. Zawartość pliku: tytuł, krótki opis tematu, kluczowe pojęcia, przykłady kodu, linki do dokumentacji
-   (cppreference, Boost) i/lub literatury z sylabusa.
-4. Otwórz pull request do `main`. Tytuł PR: `[grupa-N] <nazwa tematu>`.
-5. Po akceptacji PR-u **zaktualizuj tabelę poniżej** (lub poproś prowadzącego) — link do pliku pojawi się
-   w tabeli sekcji.
-Można jako submodule, chociaż proszę nie usuwać
-
-### Licencja
-TODO:
-
-## Dlaczego warto wrzucić
-
-Studenci, którzy to wrzucili są altruistami - z własnej woli dzielą się swoją pracą.
-
-
-
-
-________________
-# Podstawy zaawansowanego C++ — AGH 2026/2027
-
 Repozytorium zawiera materiały przygotowywane przez studentów w ramach przedmiotu **Podstawy zaawansowanego C++**
 na Wydziale Elektrotechniki, Automatyki, Informatyki i Inżynierii Biomedycznej AGH
 (kierunek Informatyka i Systemy Inteligentne, rok akademicki 2026/2027).
@@ -92,11 +19,19 @@ W praktyce oznacza to, że:
 - C++ rozwija się szybko (nowe standardy zmieniają zarówno język, jak i bibliotekę standardową),
   więc samo opanowanie obecnej wersji języka nie wystarcza. Potrzebna jest umiejętność samodzielnego uczenia się.
 
+Szczegółowe uzasadnienie kryteriów w [oddzielnym pliku](dodatki/dlaczegoTakieKryteria.md).
+
 ## Po co to repozytorium
 
-Aby wszyscy uczestnicy zajęć mieli dostęp do materiałów swoich kolegów w przyszłości, gdy będą ich potrzebować.
-Wiele z omawianych zagadnień nie jest w tak dobrze opracowanych w internecie w pojedynczych artykułach, stąd takie opracowania mają wartość. Ponadto materiały generowane przez AI są słabe do nauki - zbyt szczegółowe, dlatego materiały po wielu iteracjach są w znacznie bardziej przystępnej formie.
+Repozytorium ma sprawić, że uczestnicy zajęć będą mieli dostęp do materiałów swoich koleżanek i kolegów
+także w przyszłości, kiedy będą ich potrzebować.
+Wiele z omawianych zagadnień nie doczekało się w internecie dobrego, zwartego opracowania w pojedynczym artykule,
+dlatego takie materiały mają wartość same w sobie. Teksty wygenerowane przez AI są zwykle zbyt szczegółowe
+i słabo nadają się do nauki; materiały dopracowane w wielu iteracjach przez ludzi bywają znacznie przystępniejsze.
 Zachęcamy do korzystania z nich także poza AGH.
+
+Uzasadnienie przyjętych kryteriów zaliczenia (po co materiały, zadania, quiz i praca w jednorazowych zespołach)
+znajduje się w pliku [docs/dlaczego-takie-kryteria.md](docs/dlaczego-takie-kryteria.md).
 
 ## Jak dodać swoje materiały
 
@@ -111,8 +46,9 @@ repozytorium, więc pracujemy na własnej kopii (forku).
 5. W opisie pull requesta uzupełnij szablon, w tym **oświadczenie autorów** (patrz niżej).
    Pull request bez zaznaczonego oświadczenia nie zostanie włączony do repozytorium.
 6. Poprawki wprowadzaj kolejnymi commitami na tym samym branchu; pull request zaktualizuje się automatycznie.
-7. Nie musisz podawać prawdziwego imienia i nazwiska dla GITa.
-8. Jeśli autor materiałów nie znosi Microsoftu przez co nie chce korzystać z ich usług (w tym Githuba) to może to zrobić kolega/koleżanka (pod warunkiem otrzymania wszystkich zgód).
+7. Do commitów nie trzeba używać prawdziwego imienia i nazwiska.
+8. Osoba, która nie chce korzystać z usług Microsoftu (w tym GitHuba), może poprosić koleżankę lub kolegę
+   o wysłanie pull requesta w jej imieniu, pod warunkiem że zostaną uzyskane wszystkie wymagane zgody autorów.
 
 Tabelę z programem zajęć (poniżej) aktualizuje prowadzący po włączeniu pull requesta.
 Prosimy, aby nie modyfikować jej we własnych pull requestach, ponieważ prowadzi to do konfliktów.
@@ -127,7 +63,8 @@ grupa-<N>/<NN>_<nazwa_angielska>/
 ```
 
 `<N>` to numer grupy, `<NN>` to dwucyfrowy numer zagadnienia, a nazwę angielską
-należy wziąć z tabeli w sekcji „Program zajęć". Zależnie od przygotowanej formy wrzucamy plik lub katalog z plikami (np. jak materiały to jeden plik to wrzucamy jako jeden plik)
+należy wziąć z tabeli w sekcji „Program zajęć". Zależnie od przygotowanej formy oddajemy pojedynczy plik
+albo katalog z plikami (np. materiały zapisane w jednym pliku oddajemy jako `materialy.md`).
 Przykład dla grupy 1:
 
 ```
@@ -150,7 +87,8 @@ grupa-1/01_modules/
 - Źródła (dokumentacja, [cppreference](https://en.cppreference.com), dokumentacja Boost, artykuły, literatura
   z sylabusa) podajemy w formie linków lub odnośników bibliograficznych.
   Fragmenty cudzych tekstów można cytować wyłącznie w zakresie dozwolonym prawem, z podaniem źródła.
-- W zadaniach nie wrzucamy szkodliwych prompt injection (dozwolone jest zasugerowanie śmiesznych nazw zmiennych ale nie róbmy szkód typu usuwanie plików)
+- W treści zadań nie umieszczamy szkodliwych poleceń ukierunkowanych na narzędzia AI (prompt injection),
+  np. takich, które prowadziłyby do usuwania plików. Humorystyczne sugestie w rodzaju nazw zmiennych są dopuszczalne.
 
 Błędy w materiałach (np. niekompilujące się przykłady) obniżają ocenę zespołu. Mają też znaczenie praktyczne,
 bo wprowadzają w błąd pozostałych uczestników zajęć i kolejne roczniki.
@@ -171,7 +109,7 @@ Aby materiały mogły być bezpiecznie używane i rozwijane, każdy pull request
 5. Materiały udostępniamy na licencji [Creative Commons Uznanie autorstwa — Na tych samych warunkach 4.0
    (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.pl).
 
-Autorstwo można wskazać loginem GitHub w nagłówku pliku `README.md` danego zagadnienia. Można też się podpisać z imienia i nazwiska (jak ktoś chce).
+Autorstwo można wskazać loginem GitHub lub, według uznania, imieniem i nazwiskiem w nagłówku pliku z materiałami.
 Jest to opcjonalne, ale historia commitów i tak zachowa informację o autorach.
 
 ## Program zajęć
