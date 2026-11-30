@@ -103,6 +103,23 @@ grupa-1/01_modules/
 Błędy w materiałach (np. niekompilujące się przykłady) obniżają ocenę zespołu. Mają też znaczenie praktyczne,
 bo wprowadzają w błąd pozostałych uczestników zajęć i kolejne roczniki.
 
+### Automatyczne sprawdzanie pull requestów
+
+Każdy pull request jest sprawdzany automatycznie (zakładka *Checks* w PR). Sprawdzane są m.in.: tytuł PR,
+to, czy zmieniacie tylko własny katalog i tylko jedno zagadnienie z tabeli „Program zajęć", czy opis PR jest
+uzupełniony (pola, oświadczenie autorów, deklaracja użycia AI), czy zaznaczone elementy w sekcji „Zawartość"
+faktycznie są w katalogu, oraz podstawowa higiena plików (brak plików binarnych i archiwów, rozsądny rozmiar).
+W projektach dodatkowo sprawdzany jest wpis (pola, `https://`, brak `TODO`) oraz to, czy repozytorium projektu jest
+publiczne i ma `README.md`.
+
+Osobny, tylko ostrzegawczy krok próbuje skompilować przykłady (`g++ -std=c++20 -fsyntax-only`) z bloków ```` ```cpp ````
+w plikach `.md` oraz z plików `.cpp`. Niepełny fragment można pominąć komentarzem `<!-- nie-kompiluj -->` w linii
+przed blokiem, a wymagany nowszy standard zaznaczyć komentarzem `<!-- std=c++23 -->`. Kod z modułami jest pomijany.
+
+Po poprawce (nowy commit albo edycja opisu PR) sprawdzenie uruchamia się ponownie. Czerwony znaczek nie oznacza
+odrzucenia pracy, tylko listę rzeczy do poprawienia. Pierwszy PR od nowej osoby może czekać na zatwierdzenie
+uruchomienia przez prowadzącego.
+
 ## Oświadczenie autorów i licencja
 
 Aby materiały mogły być bezpiecznie używane i rozwijane, każdy pull request z materiałami na zajęcia laboratoryjne

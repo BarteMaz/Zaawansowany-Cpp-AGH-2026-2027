@@ -1,0 +1,43 @@
+name: Sprawdzenie pull requesta
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  zasady:
+    name: Zasady (materiały / projekt)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Logika sprawdzania jest brana z gałęzi bazowej, a nie z PR, żeby nie dało się jej zmienić w samym PR.
+      # Przy pierwszym wprowadzeniu skryptów (brak ich w gałęzi bazowej) używane są kopie z PR.
+      - name: Pobierz skrypty z gałęzi bazowej
+        run: |
+          mkdir -p "$RUNNER_TEMP/tools"
+          for f in check_pr.py projects_index.py; do
+            git show "origin/${{ github.base_ref }}:tools/$f" > "$RUNNER_TEMP/tools/$f" 2>/dev/null \
+              || cp "tools/$f" "$RUNNER_TEMP/tools/$f"
+          done
+      - name: Sprawdź PR
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 "$RUNNER_TEMP/tools/check_pr.py"
+
+  przyklady:
+    name: Kompilacja przykładów (ostrzegawczo)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Zainstaluj Boost
+        run: sudo apt-get install -y --no-install-recommends libboost-dev
+      - name: Skompiluj przykłady
+        run: python3 tools/check_cpp_examples.py
