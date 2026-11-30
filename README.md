@@ -1,7 +1,7 @@
 # Podstawy zaawansowanego C++ — AGH 2026/2027
 
 Repozytorium zawiera materiały przygotowywane przez studentów w ramach przedmiotu **Podstawy zaawansowanego C++**
-na Wydziale Elektrotechniki, Automatyki, Informatyki i Inżynierii Biomedycznej AGH
+(materiały na zajęcia laboratoryjne oraz zestawienie projektów) na Wydziale Elektrotechniki, Automatyki, Informatyki i Inżynierii Biomedycznej AGH
 (kierunek Informatyka i Systemy Inteligentne, rok akademicki 2026/2027).
 Przedmiot kontynuuje naukę C++ po semestrze języka C oraz po podstawowym kursie C++.
 
@@ -16,6 +16,9 @@ W praktyce oznacza to, że:
 - zespół przygotowujący dane zagadnienie opracowuje materiały do nauki, zadania na zajęcia oraz quiz ABCD;
 - na zajęciach ten zespół pomaga pozostałym („juniorom") rozwiązywać zadania, tak aby rozumieli to, co robią,
   a nie tylko uzyskali działający kod;
+- w części projektowej każdy (albo zespół, za zgodą prowadzącego) realizuje własny projekt, najlepiej coś, co i tak
+  chciał(a)by zrobić dla zainteresowań lub własnych potrzeb; lista projektów w repozytorium pozwala zobaczyć,
+  co robią inni, i służy jako inspiracja dla kolejnych roczników;
 - C++ rozwija się szybko (nowe standardy zmieniają zarówno język, jak i bibliotekę standardową),
   więc samo opanowanie obecnej wersji języka nie wystarcza. Potrzebna jest umiejętność samodzielnego uczenia się.
 
@@ -30,10 +33,16 @@ dlatego takie materiały mają wartość same w sobie. Teksty wygenerowane przez
 i słabo nadają się do nauki; materiały dopracowane w wielu iteracjach przez ludzi bywają znacznie przystępniejsze.
 Zachęcamy do korzystania z nich także poza AGH.
 
-Uzasadnienie przyjętych kryteriów zaliczenia (po co materiały, zadania, quiz i praca w jednorazowych zespołach)
-znajduje się w pliku [docs/dlaczego-takie-kryteria.md](docs/dlaczego-takie-kryteria.md).
+## Co można dodać do repozytorium
 
-## Jak dodać swoje materiały
+Są dwa rodzaje wkładu, z osobnymi zasadami i osobnymi szablonami pull requesta:
+
+| Rodzaj | Co dodajemy | Gdzie | Zasady |
+|--------|-------------|-------|--------|
+| Materiały na zajęcia laboratoryjne | materiały do nauki, zadania, quiz | `grupa-N/NN_nazwa/` | sekcja „Jak dodać materiały na zajęcia laboratoryjne" |
+| Projekt | krótki wpis z odnośnikiem do własnego repozytorium | `projekty/grupa-N/nazwa.md` | [projekty/README.md](projekty/README.md) |
+
+## Jak dodać materiały na zajęcia laboratoryjne
 
 Materiały trafiają do repozytorium **wyłącznie przez pull requesty**. Nie mamy uprawnień do zapisu w tym
 repozytorium, więc pracujemy na własnej kopii (forku).
@@ -43,7 +52,8 @@ repozytorium, więc pracujemy na własnej kopii (forku).
 3. Dodaj katalog zgodnie ze strukturą opisaną poniżej.
 4. Otwórz pull request do gałęzi `master` tego repozytorium. Tytuł PR: `[grupa-N] NN_nazwa_angielska`,
    np. `[grupa-1] 01_modules`.
-5. W opisie pull requesta uzupełnij szablon, w tym **oświadczenie autorów** (patrz niżej).
+5. W opisie pull requesta uzupełnij szablon (dla materiałów ładuje się automatycznie), w tym
+   **oświadczenie autorów** (patrz niżej).
    Pull request bez zaznaczonego oświadczenia nie zostanie włączony do repozytorium.
 6. Poprawki wprowadzaj kolejnymi commitami na tym samym branchu; pull request zaktualizuje się automatycznie.
 7. Do commitów nie trzeba używać prawdziwego imienia i nazwiska.
@@ -95,8 +105,9 @@ bo wprowadzają w błąd pozostałych uczestników zajęć i kolejne roczniki.
 
 ## Oświadczenie autorów i licencja
 
-Aby materiały mogły być bezpiecznie używane i rozwijane, każdy pull request musi zawierać oświadczenie autorów
-(szablon pojawia się automatycznie w opisie PR). Pull request otwiera osoba działająca za zgodą wszystkich
+Aby materiały mogły być bezpiecznie używane i rozwijane, każdy pull request z materiałami na zajęcia laboratoryjne
+musi zawierać oświadczenie autorów (szablon pojawia się automatycznie w opisie PR).
+Wpisów o projektach dotyczy osobna, prostsza zgoda (patrz [projekty/README.md](projekty/README.md)). Pull request otwiera osoba działająca za zgodą wszystkich
 współautorów. Treść oświadczenia:
 
 1. Jesteśmy autorami przesyłanych materiałów. Z cudzych utworów korzystamy wyłącznie w sposób zgodny z prawem
@@ -127,6 +138,14 @@ więc ta zgoda dotyczy tylko przejmowania gotowych tekstów, kodu i pytań quizu
 
 Autorstwo można wskazać loginem GitHub lub, według uznania, imieniem i nazwiskiem w nagłówku pliku z materiałami.
 Jest to opcjonalne, ale historia commitów i tak zachowa informację o autorach.
+
+## Projekty
+
+Zestawienie projektów studentów jest w pliku [projekty/README.md](projekty/README.md). Repozytorium nie przechowuje
+kodu projektów, tylko odnośniki i krótkie opisy: nazwę, link do repozytorium, użyte biblioteki (z linkami)
+i jedno–dwa zdania o tym, czym jest program i do czego służy. Kod pozostaje w Waszych repozytoriach, na licencji,
+którą sami wybierzecie. Dodanie wpisu jest dobrowolne i nie wpływa na zaliczenie projektu.
+Instrukcja dodawania wpisu znajduje się w [projekty/README.md](projekty/README.md).
 
 ## Program zajęć
 
@@ -160,3 +179,6 @@ Treści w tym repozytorium są udostępniane na licencji
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pl) (pełny tekst w pliku `LICENSE`),
 chyba że w danym katalogu zaznaczono inaczej i wynika to z licencji użytych źródeł.
 Autorzy mogą dodatkowo udzielić zgody opisanej w sekcji „Dodatkowa, dobrowolna zgoda na użycie w kursie publicznym".
+
+Kod projektów wymienionych w zestawieniu nie jest częścią tego repozytorium i podlega licencjom wybranym przez
+jego autorów. Same wpisy (nazwa, odnośnik, krótki opis) są udostępniane na tej samej licencji co reszta repozytorium.
