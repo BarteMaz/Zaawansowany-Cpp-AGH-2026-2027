@@ -1,18 +1,18 @@
 <!--
-Tytuł PR: [projekt][grupa-N] <nazwa projektu>, np. [projekt][grupa-1] Moj program
-Szablon dotyczy wyłącznie wpisu o projekcie (plik projekty/grupa-N/nazwa.md). Instrukcja: projekty/README.md
+Tytuł PR: [project][group-N] <nazwa projektu>, np. [project][group-1] Moj program
+Szablon dotyczy wyłącznie wpisu o projekcie (plik projects/group-N/name.md). Instrukcja: projects/README.md
 -->
 
 ## Projekt
 
 - Nazwa: 
 - Grupa: 
-- Plik wpisu: `projekty/grupa-N/nazwa.md`
+- Plik wpisu: `projects/group-N/name.md`
 - Repozytorium projektu: 
 
 ## Lista kontrolna
 
-- [ ] Wpis ma wszystkie wymagane pola z `projekty/szablon_wpisu.md` i nie zostały w nim żadne `TODO`.
+- [ ] Wpis ma wszystkie wymagane pola z `projects/entry_template.md` i nie zostały w nim żadne `TODO`.
 - [ ] Repozytorium projektu jest publicznie dostępne.
 - [ ] Opis (1–3 zdania) mówi, czym jest program i do czego służy.
 - [ ] Każda biblioteka ma nazwę i link; wpisałem(-am) też bibliotekę do testów i część Boost, jeśli ich użyłem(-am).

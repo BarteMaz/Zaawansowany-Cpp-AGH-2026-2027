@@ -1,8 +1,8 @@
 <!--
 Ten szablon dotyczy materiałów na zajęcia laboratoryjne. Jeśli dodajesz wpis o projekcie, użyj szablonu
-projekt.md (instrukcja w projekty/README.md).
+project.md (instrukcja w projects/README.md).
 
-Tytuł PR: [grupa-N] NN_nazwa_angielska, np. [grupa-1] 01_modules
+Tytuł PR: [group-N] NN_english_name, np. [group-1] 01_modules
 Nazwę angielską weź z tabeli w README.md. Poniższy szablon uzupełnij w całości.
 -->
 

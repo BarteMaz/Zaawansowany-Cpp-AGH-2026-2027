@@ -8,28 +8,28 @@ permissions:
   contents: read
 
 jobs:
-  zasady:
+  rules:
     name: Zasady (materiały / projekt)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      # Logika sprawdzania jest brana z gałęzi bazowej, a nie z PR, żeby nie dało się jej zmienić w samym PR.
-      # Przy pierwszym wprowadzeniu skryptów (brak ich w gałęzi bazowej) używane są kopie z PR.
-      - name: Pobierz skrypty z gałęzi bazowej
+      # The checking logic comes from the base branch, not from the PR, so a PR cannot change its own rules.
+      # When the scripts do not exist on the base branch yet (first introduction), the PR copies are used.
+      - name: Fetch scripts from the base branch
         run: |
           mkdir -p "$RUNNER_TEMP/tools"
           for f in check_pr.py projects_index.py; do
             git show "origin/${{ github.base_ref }}:tools/$f" > "$RUNNER_TEMP/tools/$f" 2>/dev/null \
               || cp "tools/$f" "$RUNNER_TEMP/tools/$f"
           done
-      - name: Sprawdź PR
+      - name: Check the PR
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 "$RUNNER_TEMP/tools/check_pr.py"
 
-  przyklady:
+  examples:
     name: Kompilacja przykładów (ostrzegawczo)
     runs-on: ubuntu-latest
     continue-on-error: true
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Zainstaluj Boost
+      - name: Install Boost
         run: sudo apt-get install -y --no-install-recommends libboost-dev
-      - name: Skompiluj przykłady
+      - name: Compile the examples
         run: python3 tools/check_cpp_examples.py

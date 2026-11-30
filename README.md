@@ -22,7 +22,7 @@ W praktyce oznacza to, że:
 - C++ rozwija się szybko (nowe standardy zmieniają zarówno język, jak i bibliotekę standardową),
   więc samo opanowanie obecnej wersji języka nie wystarcza. Potrzebna jest umiejętność samodzielnego uczenia się.
 
-Szczegółowe uzasadnienie kryteriów w [oddzielnym pliku](dodatki/dlaczegoTakieKryteria.md).
+Szczegółowe uzasadnienie kryteriów w [oddzielnym pliku](docs/why-these-criteria.md).
 
 ## Po co to repozytorium
 
@@ -39,8 +39,8 @@ Są dwa rodzaje wkładu, z osobnymi zasadami i osobnymi szablonami pull requesta
 
 | Rodzaj | Co dodajemy | Gdzie | Zasady |
 |--------|-------------|-------|--------|
-| Materiały na zajęcia laboratoryjne | materiały do nauki, zadania, quiz | `grupa-N/NN_nazwa/` | sekcja „Jak dodać materiały na zajęcia laboratoryjne" |
-| Projekt | krótki wpis z odnośnikiem do własnego repozytorium | `projekty/grupa-N/nazwa.md` | [projekty/README.md](projekty/README.md) |
+| Materiały na zajęcia laboratoryjne | materiały do nauki, zadania, quiz | `group-N/NN_name/` | sekcja „Jak dodać materiały na zajęcia laboratoryjne" |
+| Projekt | krótki wpis z odnośnikiem do własnego repozytorium | `projects/group-N/nazwa.md` | [projects/README.md](projects/README.md) |
 
 ## Jak dodać materiały na zajęcia laboratoryjne
 
@@ -48,10 +48,10 @@ Materiały trafiają do repozytorium **wyłącznie przez pull requesty**. Nie ma
 repozytorium, więc pracujemy na własnej kopii (forku).
 
 1. Zrób fork repozytorium i sklonuj go lokalnie.
-2. Utwórz osobny branch o nazwie zgodnej z katalogiem, np. `grupa-1/01_modules`.
+2. Utwórz osobny branch o nazwie zgodnej z katalogiem, np. `group-1/01_modules`.
 3. Dodaj katalog zgodnie ze strukturą opisaną poniżej.
-4. Otwórz pull request do gałęzi `master` tego repozytorium. Tytuł PR: `[grupa-N] NN_nazwa_angielska`,
-   np. `[grupa-1] 01_modules`.
+4. Otwórz pull request do gałęzi `master` tego repozytorium. Tytuł PR: `[group-N] NN_english_name`,
+   np. `[group-1] 01_modules`.
 5. W opisie pull requesta uzupełnij szablon (dla materiałów ładuje się automatycznie), w tym
    **oświadczenie autorów** (patrz niżej).
    Pull request bez zaznaczonego oświadczenia nie zostanie włączony do repozytorium.
@@ -66,7 +66,7 @@ Prosimy, aby nie modyfikować jej we własnych pull requestach, ponieważ prowad
 ### Struktura katalogów
 
 ```
-grupa-<N>/<NN>_<nazwa_angielska>/
+group-<N>/<NN>_<english_name>/
 ├── materialy/ lub materialy.md    materiały do nauki
 ├── zadania/ lub zadania.md        zadania na zajęcia
 └── quiz.*                         quiz ABCD w formacie np. Markdown, ale też może być jeden z formatów Moodle np.: GIFT
@@ -78,7 +78,7 @@ albo katalog z plikami (np. materiały zapisane w jednym pliku oddajemy jako `ma
 Przykład dla grupy 1:
 
 ```
-grupa-1/01_modules/
+group-1/01_modules/
 ```
 
 ### Wymagania dotyczące zawartości
@@ -124,7 +124,7 @@ uruchomienia przez prowadzącego.
 
 Aby materiały mogły być bezpiecznie używane i rozwijane, każdy pull request z materiałami na zajęcia laboratoryjne
 musi zawierać oświadczenie autorów (szablon pojawia się automatycznie w opisie PR).
-Wpisów o projektach dotyczy osobna, prostsza zgoda (patrz [projekty/README.md](projekty/README.md)). Pull request otwiera osoba działająca za zgodą wszystkich
+Wpisów o projektach dotyczy osobna, prostsza zgoda (patrz [projects/README.md](projects/README.md)). Pull request otwiera osoba działająca za zgodą wszystkich
 współautorów. Treść oświadczenia:
 
 1. Jesteśmy autorami przesyłanych materiałów. Z cudzych utworów korzystamy wyłącznie w sposób zgodny z prawem
@@ -158,11 +158,11 @@ Jest to opcjonalne, ale historia commitów i tak zachowa informację o autorach.
 
 ## Projekty
 
-Zestawienie projektów studentów jest w pliku [projekty/README.md](projekty/README.md). Repozytorium nie przechowuje
+Zestawienie projektów studentów jest w pliku [projects/README.md](projects/README.md). Repozytorium nie przechowuje
 kodu projektów, tylko odnośniki i krótkie opisy: nazwę, link do repozytorium, użyte biblioteki (z linkami)
 i jedno–dwa zdania o tym, czym jest program i do czego służy. Kod pozostaje w Waszych repozytoriach, na licencji,
 którą sami wybierzecie. Dodanie wpisu jest dobrowolne i nie wpływa na zaliczenie projektu.
-Instrukcja dodawania wpisu znajduje się w [projekty/README.md](projekty/README.md).
+Instrukcja dodawania wpisu znajduje się w [projects/README.md](projects/README.md).
 
 ## Program zajęć
 
