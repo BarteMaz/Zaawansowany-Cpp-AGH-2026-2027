@@ -173,7 +173,7 @@ Oznaczenia [I] i [II] pochodzą z sylabusa.
 |----:|-------------|---------|:----:|-----------|
 | 1 | Moduły w C++ | `01_modules` | I | _brak, oczekuje na PR_ |
 | 2 | Czas w C++: `std::chrono` | `02_chrono` | I | _brak, oczekuje na PR_ |
-| 3 | Literały znakowe | `03_character_literals` | I | _brak, oczekuje na PR_ |
+| 3 | Literały znakowe | `03_character_literals` | I | [materiały gr2](group-2/03_character_literals.pdf) |
 | 4 | Szablony: variadic templates i fold expressions | `04_variadic_templates_and_fold_expressions` | II | _brak, oczekuje na PR_ |
 | 5 | Metaprogramowanie | `05_metaprogramming` | II | _brak, oczekuje na PR_ |
 | 6 | Perfect forwarding | `06_perfect_forwarding` | I | _brak, oczekuje na PR_ |
