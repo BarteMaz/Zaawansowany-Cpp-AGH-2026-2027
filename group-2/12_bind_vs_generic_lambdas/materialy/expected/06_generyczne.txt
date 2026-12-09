@@ -1,0 +1,16 @@
+1) Jedna lambda, wiele typow:
+  42 2.5 miaumiau
+2) Przeciazona funkcja:
+  int: 7
+  int: 7
+  string: Maxwell
+3) Perfect forwarding - lambda 'przezroczysta':
+  int: 42
+  string: forward
+4) Lambda szablonowa (C++20) - nazwany typ T:
+  6 boing
+5) Wynik bind tez przyjmie rozne typy, jesli funkcja jest generyczna:
+  123!
+  tekst!
+6) Wlasny bind_front w 4 linijkach (generyczna lambda zwraca lambde):
+  plus_110(5) = 115

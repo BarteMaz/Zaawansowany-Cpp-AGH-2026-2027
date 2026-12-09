@@ -1,0 +1,7 @@
+1) std::bind_back - przyklej argumenty od KONCA:
+  *~ Maxwell ~*
+  *~ lambda ~*
+2) Rekurencyjna lambda bez std::function (deducing this):
+  factorial(10) = 3628800
+3) std::move_only_function - wreszcie lambda z unique_ptr w 'function':
+  open() = 42

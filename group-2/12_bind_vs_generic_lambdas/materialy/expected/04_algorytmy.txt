@@ -1,0 +1,18 @@
+Ponad 500 pkt: bind=2, lambda=2
+Ranking (bind):
+  Mruczek: 1337
+  Boing: 777
+  Maxwell: 420
+  Nyan: 69
+Alfabetycznie (generyczna lambda):
+  Boing: 777
+  Maxwell: 420
+  Mruczek: 1337
+  Nyan: 69
+Ranking (ranges + projekcja):
+  Mruczek: 1337
+  Boing: 777
+  Maxwell: 420
+  Nyan: 69
+Po dwoch bonusach: 1537 977 620 269
+Pierwszy na 'N': Nyan

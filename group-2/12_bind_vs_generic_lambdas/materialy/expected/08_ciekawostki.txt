@@ -1,0 +1,16 @@
+1) Biblioteka umie rozpoznac bind i placeholdery:
+  is_bind_expression<bind>:   true
+  is_bind_expression<lambda>: false
+  is_placeholder<_1>: 1
+  is_placeholder<_7>: 7
+2) Lambda bez przechwycen nic nie przechowuje, bind musi trzymac wskaznik:
+  lambda pusta? true
+  bind pusty?   false
+3) Lambda bez przechwycen -> zwykly wskaznik na funkcje (bind tego nie umie):
+  fn_ptr(5) = 15, plus_one(5) = 6
+  typ plus_one to wskaznik? true
+4) Lambdy moga byc constexpr (C++17) - wynik liczony przy kompilacji:
+  cube(3) = 27 (sprawdzone static_assert)
+5) Kazda lambda ma WLASNY, unikalny typ:
+  ten sam typ? false
+  ale wyniki: 1 i 1
