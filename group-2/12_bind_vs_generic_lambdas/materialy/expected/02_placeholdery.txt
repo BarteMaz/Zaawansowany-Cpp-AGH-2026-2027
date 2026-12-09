@@ -1,0 +1,15 @@
+1) Wszystkie argumenty zwiazane z gory:
+  Maxwell (7 lat) z miasta Krakow
+  Maxwell (7 lat) z miasta Krakow
+2) Miasto zwiazane, reszta wolna:
+  Damian (21 lat) z miasta Krakow
+  Damian (21 lat) z miasta Krakow
+3) Zamiana kolejnosci argumentow (_2, _1):
+  bind:   reversed(10, 3) = -7
+  lambda: reversed(10, 3) = -7
+4) Ten sam placeholder dwa razy:
+  bind:   square(5) = 25
+  lambda: square(5) = 25
+5) Nadmiarowe argumenty sa po cichu IGNOROWANE przez bind:
+  always_99(1, 2, 3) = 99
+  lambda(1, 2, 3)    = 99

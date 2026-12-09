@@ -1,0 +1,18 @@
+PULAPKA 1: argumenty bind sa liczone RAZ, w chwili tworzenia.
+  bilet nr 1
+  bilet nr 1
+ lambda liczy przy kazdym wywolaniu:
+  bilet nr 2
+  bilet nr 3
+PULAPKA 2: bind kopiuje, nawet gdy funkcja chce referencji.
+  po bind z kopia:    counter = 0
+  po bind z std::ref: counter = 2
+  po lambdzie [&]:    counter = 3
+PULAPKA 3: bind w bind jest WYWOLYWANY, a nie przekazywany.
+  composed(5) = 15
+  apply_double(5) = 10
+  lambda:           10
+PULAPKA 4: obiekty tylko-do-przeniesienia (unique_ptr).
+  lambda z unique_ptr: 42
+  bind z unique_ptr:   7
+  treasure po przeniesieniu jest pusty: true

@@ -1,0 +1,11 @@
+Metoda + wskaznik na obiekt:
+  Maxwell zjada 3, glod: 7
+  Maxwell zjada 2, glod: 5
+  Maxwell zjada 1, glod: 4
+Pulapka: bind KOPIUJE obiekt podany przez wartosc:
+  Maxwell zjada 100, glod: -96
+  prawdziwy Maxwell ma glod: 4
+Naprawa: std::ref:
+  Maxwell zjada 4, glod: 0
+Wskaznik na POLE klasy:
+Maxwell Mruczek Nyan Maxwell Mruczek Nyan Maxwell Mruczek Nyan 

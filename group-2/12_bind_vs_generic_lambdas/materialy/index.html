@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>std::bind vs generyczne lambdy</title>
+    <meta name="description" content="Materiały do nauki: std::bind kontra generyczne lambdy w C++. Od podstaw, przez praktykę, po ciekawostki. Z Maxwellem." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/gif" href="https://media.tenor.com/qJRMLPlR3_8AAAAi/maxwell-cat.gif" />
+  </head>
+  <body>
+    <img id="dvd-maxwell" class="dvd-maxwell" src="https://media.tenor.com/qJRMLPlR3_8AAAAi/maxwell-cat.gif" alt="" aria-hidden="true" />
+
+    <div class="page">
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <h1>std::bind <span class="vs">VS</span> generyczne lambdy</h1>
+        <p class="subtitle">Wielki pojedynek w klatce C++. Kto przyklei argumenty lepiej?</p>
+        <p class="meta">
+          Materiały do nauki · C++11 → C++23 · przykłady kompilowane w <strong>C++20</strong> (jeden w C++23)<br />
+          Potrzebujesz: funkcji, referencji, struktur i odrobiny <code>std::vector</code>. Pojawiają się też zagadnienia z poprzednich tematów!<br />
+          Materiały przygotowane pod okiem kręcącego się kota.
+        </p>
+        <div class="hero-actions">
+          <button id="chaos-btn" class="chaos-btn" type="button">🐱 Wyłącz chaos (dla osób, które chcą się skupić)</button>
+          <button id="theme-btn" class="theme-btn" type="button">🌙 Ciemny motyw</button>
+        </div>
+      </header>
+
+      <div class="marquee-container" aria-hidden="true">
+        <div class="marquee-content">
+          <span class="marquee-item">🚨 UWAGA ŚMIERTELNIKU! 🚨 W TYM ROKU std::bind KOŃCZY 15 LAT I NADAL NIKT NIE PAMIĘTA, CZY _1 TO PIERWSZY CZY DRUGI ARGUMENT! GENERYCZNE LAMBDY SĄ Z NAMI OD C++14! MAXWELL POLECA [](auto x) { return x; } :333 🐱</span>
+          <span class="marquee-item">🚨 UWAGA ŚMIERTELNIKU! 🚨 W TYM ROKU std::bind KOŃCZY 15 LAT I NADAL NIKT NIE PAMIĘTA, CZY _1 TO PIERWSZY CZY DRUGI ARGUMENT! GENERYCZNE LAMBDY SĄ Z NAMI OD C++14! MAXWELL POLECA [](auto x) { return x; } :333 🐱</span>
+        </div>
+      </div>
+
+      <!-- ================= POBIERANIE ================= -->
+      <section class="card" id="pobierz">
+        <h2>⬇️ Pobierz wszystko</h2>
+        <p>
+          Na tej stronie nic się nie uruchamia, tu tylko czytasz. Programy są do pobrania: kompilujesz je u siebie i patrzysz, co wypiszą.
+          Każdy przykład ma własne <code>main()</code> i plik z oczekiwanym wynikiem.
+        </p>
+        <p class="btn-row">
+          <a class="example-btn big" href="bind-vs-lambdy.zip" download="bind-vs-lambdy.zip">📦 Pobierz całą paczkę (.zip)</a>
+          <a class="example-btn" href="SCIAGA.md" download="SCIAGA.md">📝 Ściąga (.md)</a>
+          <a class="example-btn" href="README.md" download="README.md">📖 README (.md)</a>
+          <a class="example-btn" href="references.md" download="references.md">🔗 Źródła (.md)</a>
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Plik</th><th>O czym</th><th>Poziom</th><th>Pobierz</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>01_po_co.cpp</code></td><td>jeden problem, cztery rozwiązania</td><td>🥉 1</td><td><a href="examples/01_po_co.cpp" download="01_po_co.cpp">.cpp</a> · <a href="expected/01_po_co.txt" download="01_po_co.txt">wynik</a></td></tr>
+              <tr><td><code>02_placeholdery.cpp</code></td><td><code>_1</code>, <code>_2</code>, zamiana kolejności, ignorowanie argumentów</td><td>🥈 2</td><td><a href="examples/02_placeholdery.cpp" download="02_placeholdery.cpp">.cpp</a> · <a href="expected/02_placeholdery.txt" download="02_placeholdery.txt">wynik</a></td></tr>
+              <tr><td><code>03_metody.cpp</code></td><td>metody i pola klas, <code>bind_front</code>, <code>std::ref</code>, <code>mem_fn</code></td><td>🥈 2</td><td><a href="examples/03_metody.cpp" download="03_metody.cpp">.cpp</a> · <a href="expected/03_metody.txt" download="03_metody.txt">wynik</a></td></tr>
+              <tr><td><code>04_algorytmy.cpp</code></td><td>ranking graczy: <code>sort</code>, <code>count_if</code>, <code>transform</code>, ranges</td><td>🥈 2</td><td><a href="examples/04_algorytmy.cpp" download="04_algorytmy.cpp">.cpp</a> · <a href="expected/04_algorytmy.txt" download="04_algorytmy.txt">wynik</a></td></tr>
+              <tr><td><code>05_callbacki.cpp</code></td><td>przycisk i handlery w <code>std::function</code></td><td>🥈 2</td><td><a href="examples/05_callbacki.cpp" download="05_callbacki.cpp">.cpp</a> · <a href="expected/05_callbacki.txt" download="05_callbacki.txt">wynik</a></td></tr>
+              <tr><td><code>06_generyczne.cpp</code></td><td><code>auto</code>, przeciążenia, forwarding, lambdy szablonowe</td><td>🥈 2</td><td><a href="examples/06_generyczne.cpp" download="06_generyczne.cpp">.cpp</a> · <a href="expected/06_generyczne.txt" download="06_generyczne.txt">wynik</a></td></tr>
+              <tr><td><code>07_pulapki.cpp</code></td><td>cztery pułapki <code>std::bind</code></td><td>🥇 3</td><td><a href="examples/07_pulapki.cpp" download="07_pulapki.cpp">.cpp</a> · <a href="expected/07_pulapki.txt" download="07_pulapki.txt">wynik</a></td></tr>
+              <tr><td><code>08_ciekawostki.cpp</code></td><td>cechy typów, rozmiar, wskaźniki, <code>constexpr</code></td><td>🥇 3</td><td><a href="examples/08_ciekawostki.cpp" download="08_ciekawostki.cpp">.cpp</a> · <a href="expected/08_ciekawostki.txt" download="08_ciekawostki.txt">wynik</a></td></tr>
+              <tr><td><code>09_cpp23.cpp</code></td><td><code>bind_back</code>, <code>this auto</code>, <code>move_only_function</code></td><td>🥇 3</td><td><a href="examples/09_cpp23.cpp" download="09_cpp23.cpp">.cpp</a> · <a href="expected/09_cpp23.txt" download="09_cpp23.txt">wynik</a></td></tr>
+              <tr><td><code>check.sh</code> / <code>check.ps1</code></td><td>kompiluje wszystko i porównuje wyniki z <code>expected/</code></td><td>🛠️</td><td><a href="check.sh" download="check.sh">.sh</a> · <a href="check.ps1" download="check.ps1">.ps1</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>Jak skompilować?</h4>
+        <script type="text/plain" data-out>
+          g++ -std=c++20 -Wall -Wextra -Wpedantic 01_po_co.cpp -o po_co
+          ./po_co
+
+          # albo wszystko naraz (Linux / macOS / Git Bash):
+          bash check.sh
+          # Windows PowerShell:
+          powershell -ExecutionPolicy Bypass -File check.ps1
+        </script>
+        <p>Działa z GCC 11+, Clang 14+ i MSVC 2022 (w MSVC użyj <code>/std:c++20</code>). Przykład <code>09</code> wymaga <code>-std=c++23</code>. Na starszym kompilatorze też się skompiluje, ale wypisze tylko, czego brakuje.</p>
+      </section>
+
+      <!-- ================= SPIS TREŚCI ================= -->
+      <nav class="card toc" id="spis">
+        <h2>📝 Spis treści</h2>
+        <div class="toc-grid">
+          <div>
+            <span class="group">🥉 A. Podstawy (Poziom 1)</span>
+            <ol>
+              <li><a href="#problem">Problem: za dużo argumentów</a></li>
+              <li><a href="#historia">Krótka historia przyklejania</a></li>
+              <li><a href="#bind">Co to jest <code>std::bind</code> i <code>std::bind_front</code></a></li>
+              <li><a href="#lambdy">Lambdy i generyczne lambdy</a></li>
+              <li><a href="#gdzie">Gdzie się to przydaje</a></li>
+            </ol>
+          </div>
+          <div>
+            <span class="group">🥈 B. Praktyka (Poziom 2)</span>
+            <ol start="6">
+              <li><a href="#placeholdery">Placeholdery krok po kroku</a></li>
+              <li><a href="#metody">Metody i pola klas</a></li>
+              <li><a href="#algorytmy">Algorytmy STL</a></li>
+              <li><a href="#callbacki">Callbacki</a></li>
+              <li><a href="#generyczne">Moc generycznych lambd</a></li>
+              <li><a href="#pojedynek">Pojedynek: tabela wyników</a></li>
+            </ol>
+          </div>
+          <div>
+            <span class="group">🥇 C. Dla dociekliwych (Poziom 3)</span>
+            <ol start="12">
+              <li><a href="#pulapki">Pułapki <code>std::bind</code></a></li>
+              <li><a href="#ciekawostki">Ciekawostki</a></li>
+              <li><a href="#cpp23">Nowości z C++23</a></li>
+              <li><a href="#dlaczego">Dlaczego bind jeszcze żyje?</a></li>
+              <li><a href="#sciaga">Ściąga</a></li>
+              <li><a href="#zrodla">Źródła</a></li>
+            </ol>
+          </div>
+        </div>
+      </nav>
+
+      <!-- ================= A. PODSTAWY ================= -->
+      <section class="card lvl1" id="problem">
+        <span class="badge b1">🥉 POZIOM 1 · PODSTAWY</span>
+        <h2>1. Problem: masz za dużo argumentów</h2>
+        <p>
+          Masz porządną funkcję z dwoma argumentami:
+        </p>
+        <script type="text/plain" data-cpp>
+          bool greater_than(int x, int threshold) {
+              return x > threshold;
+          }
+        </script>
+        <p>
+          I chcesz policzyć, ile liczb w wektorze jest większych od 10. Algorytm <code>std::count_if</code> chce jednak funkcji
+          <strong>jednoargumentowej</strong>: dostaje element i zwraca <code>true</code>/<code>false</code>. Twoja funkcja ma o jeden argument za dużo.
+        </p>
+        <p>
+          Potrzebujemy więc nowej funkcji, w której <code>threshold</code> jest już „na stałe przyklejony” do 10, a <code>x</code> zostaje wolny.
+          Takie przyklejanie części argumentów nazywa się mądrze <strong>częściowym zastosowaniem funkcji</strong> (<em>partial application</em>).
+        </p>
+
+        <div class="maxwell-says">
+          <img src="https://media.tenor.com/qJRMLPlR3_8AAAAi/maxwell-cat.gif" alt="Maxwell" />
+          <div>
+            <span class="who">Maxwell mówi:</span>
+            To jak automat do karmienia kota. Funkcja „nakarm(kot, porcja)” jest ogólna, ale ja chcę przycisk
+            „nakarm Maxwella dużą porcją”, który naciskam bez myślenia. Taki przycisk to właśnie funkcja z przyklejonymi argumentami!
+          </div>
+        </div>
+
+        <p>W C++ da się to zrobić na cztery sposoby. Wszystkie dają ten sam wynik:</p>
+        <script type="text/plain" data-cpp>
+          std::vector<int> numbers{3, 15, 7, 42, 10, 11};
+          auto b = numbers.begin(), e = numbers.end();
+
+          // 1. Ręczny funktor (C++98) - działa, ale trzeba napisać całą klasę
+          struct GreaterThan {
+              int threshold;
+              bool operator()(int x) const { return x > threshold; }
+          };
+          std::cout << "funktor:            " << std::count_if(b, e, GreaterThan{10}) << '\n';
+
+          // 2. std::bind (C++11) - przyklej 10 jako drugi argument, _1 zostaw wolne
+          std::cout << "std::bind:          " << std::count_if(b, e, std::bind(greater_than, _1, 10)) << '\n';
+
+          // 3. Lambda (C++11)
+          std::cout << "lambda:             " << std::count_if(b, e, [](int x) { return greater_than(x, 10); }) << '\n';
+
+          // 4. Generyczna lambda (C++14) - parametr typu auto
+          std::cout << "generyczna lambda:  " << std::count_if(b, e, [](auto x) { return greater_than(x, 10); }) << '\n';
+        </script>
+        <script type="text/plain" data-out>
+          funktor:            3
+          std::bind:          3
+          lambda:             3
+          generyczna lambda:  3
+        </script>
+
+        <div class="example-box">
+          <span class="title">📂 examples/01_po_co.cpp</span>
+          <div class="btn-row">
+            <a class="example-btn" href="examples/01_po_co.cpp" download="01_po_co.cpp">⬇️ Pobierz .cpp</a>
+            <a class="example-btn" href="expected/01_po_co.txt" download="01_po_co.txt">📄 Pobierz wynik</a>
+            <button class="example-btn" type="button" data-preview="01_po_co">👀 Pokaż cały program</button>
+          </div>
+          <div class="example-target" id="target-01_po_co"></div>
+        </div>
+
+        <p>
+          Ten materiał porównuje dwa z tych sposobów: <strong><code>std::bind</code></strong> i <strong>generyczne lambdy</strong>.
+          Krótko mówiąc, oba rozwiązują ten sam problem. Lambda prawie zawsze robi to czytelniej, a w sekcji C pokażemy, dlaczego tak jest.
+        </p>
+      </section>
+
+      <section class="card lvl1" id="historia">
+        <span class="badge b1">🥉 POZIOM 1 · PODSTAWY</span>
+        <h2>2. Krótka historia przyklejania argumentów</h2>
+        <ul class="timeline">
+          <li><span class="year">C++98</span><code>std::bind1st</code> i <code>std::bind2nd</code> przyklejały tylko pierwszy albo drugi argument funkcji dwuargumentowej. Do tego <code>std::ptr_fun</code> i inne dziwadła. Przestarzałe od C++11, <strong>usunięte w C++17</strong>.</li>
+          <li><span class="year">2001</span>Peter Dimov pisze <strong>Boost.Bind</strong> z placeholderami <code>_1</code>, <code>_2</code>… Wszyscy się zachwycają.</li>
+          <li><span class="year">TR1</span>Boost.Bind trafia do raportu technicznego jako <code>std::tr1::bind</code>.</li>
+          <li><span class="year">C++11</span>Do standardu wchodzą <strong><code>std::bind</code></strong> i… <strong>lambdy</strong>. Lambdy z C++11 nie potrafią jednak dwóch rzeczy: przyjmować parametrów <code>auto</code> ani przenosić obiektów do środka (<em>move capture</em>). Tu bind wciąż ma przewagę.</li>
+          <li><span class="year">C++14</span><strong>Generyczne lambdy</strong> (<code>[](auto x)</code>) i <strong>init-capture</strong> (<code>[p = std::move(p)]</code>). Obie przewagi binda znikają.</li>
+          <li><span class="year">C++17</span>Lambdy mogą być <code>constexpr</code>. <code>bind1st</code>/<code>bind2nd</code> wylatują ze standardu.</li>
+          <li><span class="year">C++20</span><strong><code>std::bind_front</code></strong>, czyli prostszy bind bez placeholderów, oraz <strong>lambdy szablonowe</strong> <code>[]&lt;typename T&gt;(T x)</code>.</li>
+          <li><span class="year">C++23</span><code>std::bind_back</code>, rekurencyjne lambdy przez <code>this auto</code> i <code>std::move_only_function</code>.</li>
+        </ul>
+      </section>
+
+      <section class="card lvl1" id="bind">
+        <span class="badge b1">🥉 POZIOM 1 · PODSTAWY</span>
+        <h2>3. Co to jest <code>std::bind</code> i <code>std::bind_front</code>?</h2>
+        <p>
+          <code>std::bind</code> z nagłówka <code>&lt;functional&gt;</code> bierze <strong>coś wywoływalnego</strong> (funkcję, wskaźnik na metodę, obiekt funkcyjny)
+          oraz <strong>listę argumentów</strong>. Zwraca nowy obiekt, który można wywołać jak funkcję.
+        </p>
+        <script type="text/plain" data-cpp>
+          #include <functional>
+          using namespace std::placeholders;   // udostępnia _1, _2, _3, ...
+
+          auto f = std::bind(greater_than, _1, 10);
+          //                 ^^^^^^^^^^^^  ^^  ^^
+          //                 co wołamy     |   drugi argument przyklejony na stałe
+          //                               pierwszy argument WYWOŁANIA f trafi tutaj
+
+          f(15);   // == greater_than(15, 10) == true
+        </script>
+        <ul>
+          <li><strong>Placeholder</strong> <code>_N</code> oznacza „tu wstaw N-ty argument, z którym ktoś wywoła wynik”. Placeholdery można ustawiać w dowolnej kolejności i powtarzać.</li>
+          <li>Wszystko, co <strong>nie jest</strong> placeholderem, zostaje <strong>skopiowane</strong> (albo przeniesione) do środka obiektu w chwili wywołania <code>bind</code>.</li>
+          <li>Jeśli chcesz przekazać referencję, a nie kopię, opakuj argument w <code>std::ref(x)</code> albo <code>std::cref(x)</code>.</li>
+          <li>Typ wyniku jest <strong>nieokreślony</strong> (zna go tylko biblioteka), więc zapisujesz go przez <code>auto</code> albo w <code>std::function</code>.</li>
+        </ul>
+        <h4>Co mniej więcej siedzi w środku?</h4>
+        <script type="text/plain" data-cpp>
+          // std::bind(greater_than, _1, 10) to w przybliżeniu taki obiekt:
+          struct SomeBind {
+              bool (*f)(int, int);   // wskaźnik na funkcję
+              int bound = 10;        // KOPIA przyklejonego argumentu
+
+              template <typename... Args>
+              bool operator()(Args&&... args) {
+                  // pierwszy z args podstaw za _1, resztę... zignoruj (!)
+                  return f(/* args[0] */, bound);
+              }
+          };
+        </script>
+        <p>To tylko szkic poglądowy, prawdziwa implementacja jest dużo bardziej skomplikowana. Zapamiętaj dwie rzeczy: w środku siedzą <strong>kopie</strong> i <strong>wskaźnik na funkcję</strong>. Wrócimy do tego w pułapkach.</p>
+
+        <h3>Prostszy kuzyn z C++20: <code>std::bind_front</code></h3>
+        <p>
+          W <code>std::bind</code> łatwo się pomylić z placeholderami <code>_1</code>, <code>_2</code>. Dlatego w C++20 dodano <strong><code>std::bind_front</code></strong>.
+          Działa banalnie prosto: <strong>wypełnia pierwsze argumenty funkcji od lewej strony</strong>, a wszystko, co podasz później przy wywołaniu, dokleja na końcu.
+          Żadnych placeholderów <code>_1</code>, żadnej magii.
+        </p>
+        <script type="text/plain" data-cpp>
+          int subtract(int a, int b) { return a - b; }
+
+          // Wypełniamy pierwszy argument (a = 10). Na 'b' czekamy do wywołania:
+          auto from_ten = std::bind_front(subtract, 10);
+
+          from_ten(3);   // wywołuje subtract(10, 3) -> 7
+          from_ten(8);   // wywołuje subtract(10, 8) -> 2
+        </script>
+        <p>
+          Dlaczego <code>bind_front</code> tak często przewija się przy klasach? Bo każda metoda klasy ma <strong>ukryty pierwszy argument</strong>:
+          wskaźnik <code>this</code> na obiekt, na którym ją wołasz. Gdy podasz ten obiekt jako pierwszy argument do <code>bind_front</code>,
+          zostają już tylko normalne parametry metody. Zobaczysz to dokładnie w <a href="#metody">punkcie 7</a>.
+        </p>
+      </section>
+
+      <section class="card lvl1" id="lambdy">
+        <span class="badge b1">🥉 POZIOM 1 · PODSTAWY</span>
+        <h2>4. Lambdy i generyczne lambdy</h2>
+        <p><strong>Lambda</strong> to funkcja bez nazwy, którą piszesz dokładnie tam, gdzie jej potrzebujesz:</p>
+        <script type="text/plain" data-cpp>
+          [threshold](int x) { return x > threshold; }
+          // ^        ^^^^^    ^^^^^^^^^^^^^^^^^^^^^
+          // |         |       ciało - zwykły kod
+          // |         parametry - jak w zwykłej funkcji
+          // przechwycenia - zmienne z otoczenia, których lambda potrzebuje
+        </script>
+        <ul>
+          <li><code>[x]</code> przechwytuje kopię <code>x</code>, <code>[&amp;x]</code> referencję, <code>[=]</code> / <code>[&amp;]</code> wszystko, czego użyjesz (kopią / referencją).</li>
+          <li><code>[n = 42]</code>, <code>[p = std::move(p)]</code> to <strong>init-capture</strong> (C++14): tworzysz nową zmienną wewnątrz lambdy.</li>
+          <li><code>mutable</code> pozwala zmieniać skopiowane zmienne w środku.</li>
+        </ul>
+        <p>
+          <strong>Generyczna lambda</strong> (C++14) ma przynajmniej jeden parametr typu <code>auto</code>. Dzięki temu działa dla wielu typów:
+        </p>
+        <script type="text/plain" data-cpp>
+          auto double_val = [](const auto& x) { return x + x; };
+
+          double_val(21);                    // 42
+          double_val(1.25);                  // 2.5
+          double_val(std::string{"miau"});   // "miaumiau"
+        </script>
+        <h4>Co widzi kompilator?</h4>
+        <script type="text/plain" data-cpp>
+          // [](const auto& x) { return x + x; }   zamienia się mniej więcej w:
+          struct SomeLambda {
+              template <typename T>
+              auto operator()(const T& x) const { return x + x; }
+          };
+        </script>
+        <p>
+          Generyczna lambda to więc <strong>klasa z szablonowym <code>operator()</code></strong>, czyli dokładnie ten ręczny funktor z C++98,
+          tyle że kompilator pisze go za Ciebie. Kod jest widoczny w miejscu użycia, nie ma placeholderów i nie trzeba zgadywać, co się kopiuje.
+        </p>
+      </section>
+
+      <section class="card lvl1" id="gdzie">
+        <span class="badge b1">🥉 POZIOM 1 · PODSTAWY</span>
+        <h2>5. Gdzie to się przydaje? Jakie problemy rozwiązuje?</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Sytuacja</th><th>Problem</th><th>Rozwiązanie</th></tr></thead>
+            <tbody>
+              <tr><td>Algorytmy STL (<code>sort</code>, <code>count_if</code>, <code>find_if</code>, <code>transform</code>)</td><td>algorytm wymaga konkretnej liczby argumentów</td><td>przyklej resztę: <code>bind(f, _1, 10)</code> / <code>[](auto x){ return f(x, 10); }</code></td></tr>
+              <tr><td>Callbacki i zdarzenia (GUI, sieć, timery)</td><td>przycisk, timer albo biblioteka sieciowa nie zna Twoich klas — każe Ci podać zwykłą funkcję do wywołania przy zdarzeniu (np. <code>void(int)</code> dostającą numer kliknięcia), a Ty chcesz, żeby kliknięcie odpaliło metodę konkretnego obiektu (np. <code>counter.add(n)</code>)</td><td>opakuj wywołanie obiektu w lambdę: <code>[&amp;counter](int n){ counter.add(n); }</code> albo wpisz obiekt na początek przez <code>bind_front(&amp;Counter::add, &amp;counter)</code></td></tr>
+              <tr><td>Wątki i zadania (<code>std::thread</code>, kolejki zadań)</td><td>chcesz zapakować wywołanie z argumentami „na później”</td><td><code>[=]{ work(a, b); }</code></td></tr>
+              <tr><td>Adaptacja interfejsów</td><td>stara funkcja ma argumenty w innej kolejności niż nowe API</td><td><code>bind(f, _2, _1)</code> / <code>[](auto a, auto b){ return f(b, a); }</code></td></tr>
+              <tr><td>Kod generyczny</td><td>ta sama operacja dla różnych typów albo przeciążeń</td><td>generyczna lambda <code>[](const auto&amp; x){ ... }</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="maxwell-says">
+          <img src="https://media.tenor.com/qJRMLPlR3_8AAAAi/maxwell-cat.gif" alt="Maxwell" />
+          <div>
+            <span class="who">Maxwell podsumowuje poziom 1:</span>
+            Oba narzędzia robią <strong>nową funkcję ze starej</strong>: ustawiają część argumentów na stałe, zmieniają ich kolejność albo wiążą metodę z konkretnym obiektem.
+            <code>std::bind</code> robi to „magicznymi” placeholderami, lambda zwykłym kodem. Od C++14 lambda umie wszystko, co bind, i trochę więcej.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= B. PRAKTYKA ================= -->
+      <section class="card lvl2" id="placeholdery">
+        <span class="badge b2">🥈 POZIOM 2 · PRAKTYKA</span>
+        <h2>6. Placeholdery krok po kroku</h2>
+        <p>Weźmy dwie funkcje i zobaczmy wszystkie sztuczki binda, każdą obok lambdy, która robi to samo.</p>
+        <script type="text/plain" data-cpp>
+          void introduce(const std::string& name, int age, const std::string& city);
+          int subtract(int a, int b) { return a - b; }
+        </script>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Sztuczka</th><th><code>std::bind</code></th><th>lambda</th><th>wynik</th></tr></thead>
+            <tbody>
+              <tr><td>wszystko z góry</td><td><code>bind(introduce, "Maxwell", 7, "Krakow")</code></td><td><code>[]{ introduce("Maxwell", 7, "Krakow"); }</code></td><td>wołasz <code>f()</code></td></tr>
+              <tr><td>część z góry</td><td><code>bind(introduce, _1, _2, "Krakow")</code></td><td><code>[](const std::string&amp; name, int age){ introduce(name, age, "Krakow"); }</code></td><td><code>f("Damian", 21)</code></td></tr>
+              <tr><td>zamiana kolejności</td><td><code>bind(subtract, _2, _1)</code></td><td><code>[](int a, int b){ return subtract(b, a); }</code></td><td><code>f(10, 3) == -7</code></td></tr>
+              <tr><td>ten sam arg 2×</td><td><code>bind(std::multiplies&lt;&gt;{}, _1, _1)</code></td><td><code>[](auto x){ return x * x; }</code></td><td><code>f(5) == 25</code></td></tr>
+              <tr><td>nadmiar argumentów</td><td><code>bind(subtract, 100, 1)</code> <strong>po cichu ignoruje</strong> nadmiar</td><td><code>[](auto&amp;&amp;...){ return subtract(100, 1); }</code>, tylko jeśli sam tak napiszesz</td><td><code>f(1, 2, 3) == 99</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warn">
+          <span class="who">⚠️ Uwaga na „zamianę kolejności”</span>
+          <code>_2</code> w miejscu pierwszego parametru <code>subtract</code> oznacza: „pierwszym argumentem <code>subtract</code> będzie <em>drugi</em> argument wywołania”.
+          Czyli <code>f(10, 3)</code> liczy <code>subtract(3, 10) == -7</code>. Numer placeholdera mówi, <strong>skąd</strong> wziąć argument, a jego pozycja, <strong>dokąd</strong> go wstawić.
+          W lambdzie widać to od razu.
+        </div>
+        <div class="example-box">
+          <span class="title">📂 examples/02_placeholdery.cpp</span>
+          <div class="btn-row">
+            <a class="example-btn" href="examples/02_placeholdery.cpp" download="02_placeholdery.cpp">⬇️ Pobierz .cpp</a>
+            <a class="example-btn" href="expected/02_placeholdery.txt" download="02_placeholdery.txt">📄 Pobierz wynik</a>
+            <button class="example-btn" type="button" data-preview="02_placeholdery">👀 Pokaż cały program</button>
+          </div>
+          <div class="example-target" id="target-02_placeholdery"></div>
+        </div>
+      </section>
+
+      <section class="card lvl2" id="metody">
+        <span class="badge b2">🥈 POZIOM 2 · PRAKTYKA</span>
+        <h2>7. Metody i pola klas</h2>
+        <p>
+          Gdy piszesz <code>maxwell.feed(3)</code>, pod spodem kompilator traktuje to jak wywołanie zwykłej funkcji z <strong>ukrytym pierwszym argumentem <code>this</code></strong>:
+          <code>Cat::feed(&amp;maxwell, 3)</code>.
+        </p>
+        <p>
+          Dlatego zarówno <code>std::bind</code>, jak i <code>std::bind_front</code> wymagają podania obiektu zaraz po wskaźniku na metodę:
+          wypełniają ten pierwszy, ukryty parametr (<code>this = &amp;maxwell</code>), dzięki czemu dostajesz zwykłą jednoargumentową funkcję, która czeka już tylko na <code>portions</code>.
+        </p>
+        <script type="text/plain" data-cpp>
+          struct Cat {
+              std::string name;
+              int hunger = 0;
+              void feed(int portions) {
+                  hunger -= portions;
+                  std::cout << "  " << name << " zjada " << portions << ", glod: " << hunger << '\n';
+              }
+          };
+
+          Cat maxwell{"Maxwell", 10};
+
+          auto a = std::bind(&Cat::feed, &maxwell, _1);        // bind: wskaźnik na obiekt + placeholder
+          auto b = [&maxwell](int p) { maxwell.feed(p); };     // lambda: zwykłe wywołanie
+          auto c = std::bind_front(&Cat::feed, &maxwell);      // C++20: wpisuje &maxwell jako ukryte 'this'
+
+          a(3);   // wywołuje maxwell.feed(3) -> hunger: 7
+          b(2);   // wywołuje maxwell.feed(2) -> hunger: 5
+          c(1);   // wywołuje maxwell.feed(1) -> hunger: 4
+        </script>
+        <div class="warn">
+          <span class="who">⚠️ Pułapka: bind KOPIUJE obiekt</span>
+          Jeśli napiszesz <code>std::bind(&amp;Cat::feed, maxwell, _1)</code> (bez <code>&amp;</code>!), bind zrobi <strong>kopię kota</strong>
+          i będzie karmić klona. Prawdziwy Maxwell zostanie głodny. Naprawa: <code>&amp;maxwell</code> albo <code>std::ref(maxwell)</code>.
+          W lambdzie to, czy bierzesz kopię, czy referencję, widać od razu w <code>[...]</code>.
+        </div>
+        <script type="text/plain" data-cpp>
+          // Kontynuacja po a(3); b(2); c(1); (maxwell.hunger wynosi teraz 4)
+          std::cout << "Pulapka: bind KOPIUJE obiekt podany przez wartosc:\n";
+          auto bad = std::bind(&Cat::feed, maxwell, _1);       // brak '&' -> bind kopiuje kota!
+          bad(100);
+          std::cout << "  prawdziwy Maxwell ma glod: " << maxwell.hunger << '\n';
+
+          std::cout << "Naprawa: std::ref:\n";
+          auto good = std::bind(&Cat::feed, std::ref(maxwell), _1);
+          good(4);
+        </script>
+        <script type="text/plain" data-out>
+          Pulapka: bind KOPIUJE obiekt podany przez wartosc:
+            Maxwell zjada 100, glod: -96
+            prawdziwy Maxwell ma glod: 4
+          Naprawa: std::ref:
+            Maxwell zjada 4, glod: 0
+        </script>
+        <h4>Wskaźnik na pole</h4>
+        <p>Bind (oraz <code>std::mem_fn</code>) umie też wyciągnąć <strong>pole</strong> obiektu:</p>
+        <script type="text/plain" data-cpp>
+          std::transform(cats.begin(), cats.end(), out, std::bind(&Cat::name, _1));
+          std::transform(cats.begin(), cats.end(), out, [](const Cat& c) { return c.name; });
+          std::transform(cats.begin(), cats.end(), out, std::mem_fn(&Cat::name));
+        </script>
+        <div class="example-box">
+          <span class="title">📂 examples/03_metody.cpp</span>
+          <div class="btn-row">
+            <a class="example-btn" href="examples/03_metody.cpp" download="03_metody.cpp">⬇️ Pobierz .cpp</a>
+            <a class="example-btn" href="expected/03_metody.txt" download="03_metody.txt">📄 Pobierz wynik</a>
+            <button class="example-btn" type="button" data-preview="03_metody">👀 Pokaż cały program</button>
+          </div>
+          <div class="example-target" id="target-03_metody"></div>
+        </div>
+      </section>
+
+      <section class="card lvl2" id="algorytmy">
+        <span class="badge b2">🥈 POZIOM 2 · PRAKTYKA</span>
+        <h2>8. Algorytmy STL: ranking graczy</h2>
+        <p>Teraz przykład z życia. Mamy graczy i chcemy ich policzyć, posortować i dać im bonus.</p>
+        <script type="text/plain" data-cpp>
+          struct Player { std::string nick; int points; };
+          std::vector<Player> players{{"Maxwell", 420}, {"Mruczek", 1337}, {"Nyan", 69}, {"Boing", 777}};
+        </script>
+        <h4>Ilu graczy ma ponad 500 punktów?</h4>
+        <script type="text/plain" data-cpp>
+          // bind: "porównaj (pole points z _1) > 500" - bind w bindzie
+          std::count_if(players.begin(), players.end(),
+                        std::bind(std::greater<>{}, std::bind(&Player::points, _1), 500));
+
+          // lambda: czytasz jak zdanie po polsku
+          std::count_if(players.begin(), players.end(),
+                        [](const Player& p) { return p.points > 500; });
+        </script>
+        <h4>Sortowanie malejąco po punktach</h4>
+        <script type="text/plain" data-cpp>
+          // bind - da się. Ale czy chcesz to czytać o 3 w nocy przed kolokwium?
+          std::sort(players.begin(), players.end(),
+                    std::bind(std::greater<>{}, std::bind(&Player::points, _1),
+                                                std::bind(&Player::points, _2)));
+
+          // generyczna lambda
+          std::sort(players.begin(), players.end(),
+                    [](const auto& a, const auto& b) { return a.points > b.points; });
+
+          // C++20 ranges + projekcja - najkrócej, bez binda i bez lambdy
+          std::ranges::sort(players, std::greater<>{}, &Player::points);
+
+          std::cout << "Ranking (ranges + projekcja):\n";
+          for (const auto& p : players) {
+              std::cout << "  " << p.nick << ": " << p.points << '\n';
+          }
+        </script>
+        <script type="text/plain" data-out>
+          Ranking (ranges + projekcja):
+            Mruczek: 1337
+            Boing: 777
+            Maxwell: 420
+            Nyan: 69
+        </script>
+        <div class="maxwell-says">
+          <img src="https://media.tenor.com/qJRMLPlR3_8AAAAi/maxwell-cat.gif" alt="Maxwell" />
+          <div>
+            <span class="who">Maxwell zauważa:</span>
+            Zagnieżdżone bindy działają, bo bind <strong>wywołuje</strong> bindy podane jako argumenty (więcej o tym w pułapkach).
+            Ale to jak czytanie przepisu od tyłu. Lambda mówi wprost: <em>„a.points &gt; b.points”</em>.
+          </div>
+        </div>
+        <div class="example-box">
+          <span class="title">📂 examples/04_algorytmy.cpp</span>
+          <div class="btn-row">
+            <a class="example-btn" href="examples/04_algorytmy.cpp" download="04_algorytmy.cpp">⬇️ Pobierz .cpp</a>
+            <a class="example-btn" href="expected/04_algorytmy.txt" download="04_algorytmy.txt">📄 Pobierz wynik</a>
+            <button class="example-btn" type="button" data-preview="04_algorytmy">👀 Pokaż cały program</button>
+          </div>
+          <div class="example-target" id="target-04_algorytmy"></div>
+        </div>
+      </section>
+
+      <section class="card lvl2" id="callbacki">
+        <span class="badge b2">🥈 POZIOM 2 · PRAKTYKA</span>
+        <h2>9. Callbacki: przycisk F5</h2>
+        <p>
+          W GUI, grach czy sieci często masz obiekt (np. przycisk), który ma poinformować resztę programu, że coś się stało.
+          Taki <code>Button</code> trzyma w wektorze listę <strong>handlerów</strong> (callbacków) typu <code>std::function&lt;void(int)&gt;</code>.
+        </p>
+        <ul>
+          <li><code>std::function&lt;void(int)&gt;</code> to „pudełko”, do którego zmieści się <strong>wszystko</strong>, co da się wywołać z jednym <code>int</code>-em: wynik binda, <code>bind_front</code>, lambda, generyczna lambda albo zwykła funkcja.</li>
+          <li>Metoda <code>on_click(handler)</code> <strong>nie uruchamia</strong> jeszcze kodu — tylko dopisuje funkcję do listy reakcji.</li>
+          <li>Dopiero wywołanie <code>click()</code> zwiększa licznik wciśnięć i odpala po kolei wszystkie zapisane handlery, przekazując każdemu <code>int n</code> — czyli <strong>który raz z kolei przycisk został wciśnięty</strong> (1, 2, 3…).</li>
+        </ul>
+        <script type="text/plain" data-cpp>
+          void log_event(const std::string& level, int click_num) {
+              std::cout << "[" << level << "] klik #" << click_num << '\n';
+          }
+
+          struct Counter {
+              int total = 0;
+              void add(int n) { total += n; }
+          };
+
+          struct Button {
+              std::string name;
+              int clicks = 0;
+              std::vector<std::function<void(int)>> handlers;
+
+              void on_click(std::function<void(int)> h) {
+                  handlers.push_back(std::move(h));   // tylko zapamiętujemy handler
+              }
+
+              void click() {
+                  ++clicks;
+                  std::cout << "--- Klikniecie " << name << " (#" << clicks << ") ---\n";
+                  for (auto& h : handlers) {
+                      h(clicks);                      // każdy handler dostaje int n = nr kliknięcia
+                  }
+              }
+          };
+        </script>
+        <p>Teraz rejestrujemy pięć różnych handlerów pod jednym przyciskiem i klikamy go dwa razy:</p>
+        <script type="text/plain" data-cpp>
+          Button f5{"F5"};
+          Counter counter;
+
+          // 1-5: rejestracja handlerów (na razie nic się nie wypisuje!)
+          f5.on_click(std::bind(log_event, "INFO", _1));                     // bind: dokleja "INFO", _1 dostanie n
+          f5.on_click([](int n) { log_event("DEBUG", n); });                 // lambda: jawnie przekazuje n
+          f5.on_click(std::bind_front(&Counter::add, &counter));             // bind_front: wywoła counter.add(n)
+
+          f5.on_click([cat = std::string{"Maxwell"}, count = 0](int) mutable {   // init-capture: własny stan
+              ++count;
+              std::cout << cat << " slyszy klik po raz " << count << "\n";
+          });
+
+          f5.on_click([](auto n) { if (n % 2 == 0) std::cout << "parzysty klik!\n"; });
+
+          // Dopiero teraz handlery się odpalają:
+          f5.click();   // wywołuje wszystkie 5 handlerów z n = 1
+          f5.click();   // wywołuje wszystkie 5 handlerów z n = 2
+          std::cout << "Suma numerow klikniec w liczniku: " << counter.total << '\n';
+        </script>
+        <script type="text/plain" data-out>
+          --- Klikniecie F5 (#1) ---
+          [INFO] klik #1
+          [DEBUG] klik #1
+          Maxwell slyszy klik po raz 1
+          --- Klikniecie F5 (#2) ---
+          [INFO] klik #2
+          [DEBUG] klik #2
+          Maxwell slyszy klik po raz 2
+          parzysty klik!
+          Suma numerow klikniec w liczniku: 3
+        </script>
+        <p>
+          Zwróć uwagę na handler z init-capture: ma <strong>własny stan</strong> (<code>count</code>), który przeżywa między wywołaniami (a parametr <code>int</code> od przycisku nawet ignoruje).
+          Bindem nie da się tego zrobić bez pisania osobnej klasy.
+        </p>
+        <div class="example-box">
+          <span class="title">📂 examples/05_callbacki.cpp</span>
+          <div class="btn-row">
+            <a class="example-btn" href="examples/05_callbacki.cpp" download="05_callbacki.cpp">⬇️ Pobierz .cpp</a>
+            <a class="example-btn" href="expected/05_callbacki.txt" download="05_callbacki.txt">📄 Pobierz wynik</a>
+            <button class="example-btn" type="button" data-preview="05_callbacki">👀 Pokaż cały program</button>
+          </div>
+          <div class="example-target" id="target-05_callbacki"></div>
+        </div>
+      </section>
+
+      <section class="card lvl2" id="generyczne">
+        <span class="badge b2">🥈 POZIOM 2 · PRAKTYKA</span>
+        <h2>10. Moc generycznych lambd</h2>
+        <h3>Przeciążone funkcje: knock-out w pierwszej rundzie</h3>
+        <script type="text/plain" data-cpp>
+          void show(int x);
+          void show(const std::string& s);
+
+          // auto bad = std::bind(show, _1);   // ❌ BŁĄD KOMPILACJI: które 'show'?
+
+          auto only_int = std::bind(static_cast<void (*)(int)>(show), _1);  // ✔ ale tylko int
+          auto both = [](const auto& x) { show(x); };                       // ✔ oba przeciążenia!
+
+          both(7);                        // int: 7
+          both(std::string{"Maxwell"});   // string: Maxwell
+        </script>
+        <p>
+          Nazwa przeciążonej funkcji to nie jedna funkcja, tylko cały <em>zbiór</em> funkcji. <code>std::bind</code> (i <code>bind_front</code>) muszą dostać
+          jeden konkretny obiekt, więc trzeba brzydko rzutować. Lambda wybiera przeciążenie dopiero <strong>przy wywołaniu</strong>, normalnie,
+          jak przy zwykłym wołaniu funkcji.
+        </p>
+
+        <h3>Perfect forwarding: lambda „przezroczysta”</h3>
+        <script type="text/plain" data-cpp>
+          auto forward_call = [](auto&&... args) -> decltype(auto) {
+              return show(std::forward<decltype(args)>(args)...);
+          };
+        </script>
+        <p><code>auto&amp;&amp;...</code> przyjmuje dowolną liczbę argumentów dowolnego typu, a <code>std::forward</code> przekazuje je dalej bez zbędnych kopii. To jeden z najczęstszych wzorców w kodzie bibliotecznym.</p>
+
+        <h3>Lambdy szablonowe (C++20): kiedy potrzebujesz nazwy typu</h3>
+        <script type="text/plain" data-cpp>
+          auto sum = []<typename T>(const std::vector<T>& v) {
+              T result{};
+              for (const T& x : v) result += x;
+              return result;
+          };
+          sum(std::vector<int>{1, 2, 3});                    // 6
+          sum(std::vector<std::string>{"bo", "in", "g"});    // "boing"
+        </script>
+
+        <h3>Własny <code>bind_front</code> w 4 linijkach</h3>
+        <p>Generyczna lambda może zwracać inną lambdę, więc <code>bind_front</code> napiszesz sam:</p>
+        <script type="text/plain" data-cpp>
+          auto my_bind_front = [](auto f, auto... bound) {
+              return [=](auto&&... rest) {
+                  return std::invoke(f, bound..., std::forward<decltype(rest)>(rest)...);
+              };
+          };
+
+          auto add3 = [](int a, int b, int c) { return a + b + c; };
+          auto plus_110 = my_bind_front(add3, 100, 10);
+          plus_110(5);   // 115
+        </script>
+        <div class="example-box">
+          <span class="title">📂 examples/06_generyczne.cpp</span>
+          <div class="btn-row">
+            <a class="example-btn" href="examples/06_generyczne.cpp" download="06_generyczne.cpp">⬇️ Pobierz .cpp</a>
+            <a class="example-btn" href="expected/06_generyczne.txt" download="06_generyczne.txt">📄 Pobierz wynik</a>
+            <button class="example-btn" type="button" data-preview="06_generyczne">👀 Pokaż cały program</button>
+          </div>
+          <div class="example-target" id="target-06_generyczne"></div>
+        </div>
+      </section>
+
+      <section class="card lvl2" id="pojedynek">
+        <span class="badge b2">🥈 POZIOM 2 · PRAKTYKA</span>
+        <h2>11. Pojedynek: tabela wyników</h2>
+        <div class="ring">
+          <div class="fighter"><div class="name">std::bind</div>C++11 · weteran · trener: Boost</div>
+          <div class="vs-big">VS</div>
+          <div class="fighter"><div class="name">[](auto x){}</div>C++14 · młody wilk · trener: kompilator</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Runda</th><th><code>std::bind</code></th><th>generyczna lambda</th></tr></thead>
+            <tbody>
+              <tr><td>Czytelność</td><td class="lose">placeholdery, zagnieżdżenia</td><td class="win">zwykły kod</td></tr>
+              <tr><td>Przeciążone funkcje</td><td class="lose">wymaga <code>static_cast</code></td><td class="win">działa od razu</td></tr>
+              <tr><td>Kiedy liczone są argumenty</td><td class="lose">raz, przy tworzeniu (zaskakuje)</td><td class="win">przy każdym wywołaniu (tak jak piszesz)</td></tr>
+              <tr><td>Kopia czy referencja</td><td class="meh">domyślnie kopia, <code>std::ref</code> łatwo zapomnieć</td><td class="win">widać w <code>[x]</code> / <code>[&amp;x]</code></td></tr>
+              <tr><td>Nadmiarowe argumenty</td><td class="lose">po cichu ignorowane</td><td class="win">błąd kompilacji (chyba że chcesz inaczej)</td></tr>
+              <tr><td>Obiekty tylko do przeniesienia</td><td class="meh">da się</td><td class="win">init-capture <code>[p = std::move(p)]</code></td></tr>
+              <tr><td>Własny stan między wywołaniami</td><td class="lose">nie</td><td class="win"><code>mutable</code> + init-capture</td></tr>
+              <tr><td>Optymalizacja (inline)</td><td class="meh">wywołanie przez przechowany wskaźnik</td><td class="win">ciało znane w miejscu użycia</td></tr>
+              <tr><td>Komunikaty błędów</td><td class="lose">ściany szablonów</td><td class="meh">zwykle krótsze</td></tr>
+              <tr><td>Konwersja do wskaźnika na funkcję</td><td class="lose">niemożliwa</td><td class="win">gdy brak przechwyceń</td></tr>
+              <tr><td>Wskaźnik na pole/metodę „z marszu”</td><td class="win"><code>bind(&amp;Cat::name, _1)</code></td><td class="meh">trzeba napisać <code>c.name</code> (lub użyć <code>mem_fn</code> / projekcji)</td></tr>
+              <tr><td>Długość kodu przy prostym przyklejeniu</td><td class="win">krótko</td><td class="meh">trochę dłużej</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="maxwell-says">
+          <img src="https://media.tenor.com/qJRMLPlR3_8AAAAi/maxwell-cat.gif" alt="Maxwell" />
+          <div>
+            <span class="who">Werdykt sędziego Maxwella:</span>
+            🏆 <strong>Generyczna lambda wygrywa przez knock-out.</strong> W nowym kodzie pisz lambdy. Gdy chcesz tylko na szybko ustawić
+            pierwszy argument (np. przekazać metodę konkretnego obiektu bez pisania całej lambdy), spokojnie używaj <code>std::bind_front</code> (C++20).
+            <code>std::bind</code> warto <strong>umieć czytać</strong>, bo jest go pełno w starszym kodzie.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= C. DLA DOCIEKLIWYCH ================= -->
+      <section class="card lvl3" id="pulapki">
+        <span class="badge b3">🥇 POZIOM 3 · DLA DOCIEKLIWYCH</span>
+        <h2>12. Pułapki <code>std::bind</code></h2>
+
+        <h3>Pułapka 1: argumenty liczone raz, w chwili tworzenia</h3>
+        <script type="text/plain" data-cpp>
+          int next_number() { static int number = 0; return ++number; }
+
+          auto ticket_bind = std::bind(issue_ticket, next_number());   // next_number() wołane TERAZ
+          ticket_bind();   // bilet nr 1
+          ticket_bind();   // bilet nr 1  (!!!)
+
+          auto ticket_lambda = [] { issue_ticket(next_number()); };
+          ticket_lambda(); // bilet nr 2
+          ticket_lambda(); // bilet nr 3
+        </script>
+        <p>To klasyczny błąd typu <code>std::bind(set_alarm, steady_clock::now() + 1h, _1)</code>: „teraz” zostaje policzone w chwili wywołania binda, a nie w chwili ustawiania alarmu.</p>
+
+        <h3>Pułapka 2: kopia, nawet gdy funkcja chce referencji</h3>
+        <script type="text/plain" data-cpp>
+          void increment(int& x) { ++x; }
+          int counter = 0;
+
+          auto a = std::bind(increment, counter);             // w środku KOPIA
+          a(); a();                                           // counter == 0 (!)
+          auto b = std::bind(increment, std::ref(counter));
+          b(); b();                                           // counter == 2
+        </script>
+        <p>I to się kompiluje bez żadnego ostrzeżenia: bind przekazuje swoją wewnętrzną kopię jako l-wartość, więc <code>int&amp;</code> chętnie się do niej podpina.</p>
+
+        <h3>Pułapka 3: bind w bindzie jest wywoływany, a nie przekazywany</h3>
+        <p>
+          Jeśli argumentem binda jest <em>inny wynik binda</em> (taki typ, dla którego <code>std::is_bind_expression_v</code> jest <code>true</code>), to przy wywołaniu
+          zewnętrzny bind <strong>najpierw wywoła wewnętrzny</strong> z tymi samymi argumentami i dopiero wynik przekaże dalej. Raz to pomaga (kompozycja), a raz przeszkadza:
+        </p>
+        <script type="text/plain" data-cpp>
+          auto composed = std::bind(add, std::bind(double_val, _1), _1);   // x -> 2x + x
+          composed(5);   // 15
+
+          int apply(const std::function<int(int)>& f, int x);
+          auto bad = std::bind(apply, std::bind(double_val, _1), _1);
+          // bad(5);  ❌ błąd kompilacji: apply dostałby int (wynik double_val), a nie funkcję
+
+          std::function<int(int)> wrapped = std::bind(double_val, _1);     // std::function to już nie "bind expression"
+          auto good = std::bind(apply, wrapped, _1);                       // ✔ good(5) == 10
+        </script>
+
+        <h3>Pułapka 4: obiekty tylko do przeniesienia</h3>
+        <script type="text/plain" data-cpp>
+          auto treasure = std::make_unique<int>(42);
+          auto open = [p = std::move(treasure)] { return *p; };   // ✔ C++14 init-capture
+
+          // ❌ std::function<int()> f = std::move(open);   - std::function wymaga kopiowalności
+          // ✔  C++23: std::move_only_function<int()> f = std::move(open);
+        </script>
+        <p>
+          W C++11 lambdy nie umiały przenieść <code>unique_ptr</code> do środka. Jedynym obejściem był wtedy bind, co było jednym z dwóch ostatnich powodów, żeby go używać.
+          Uwaga: bind przekazuje przechowany argument jako l-wartość, więc funkcja przyjmująca <code>std::unique_ptr&lt;int&gt;</code> <strong>przez wartość</strong> się z nim nie skompiluje.
+        </p>
+        <div class="example-box">
+          <span class="title">📂 examples/07_pulapki.cpp</span>
+          <div class="btn-row">
+            <a class="example-btn" href="examples/07_pulapki.cpp" download="07_pulapki.cpp">⬇️ Pobierz .cpp</a>
+            <a class="example-btn" href="expected/07_pulapki.txt" download="07_pulapki.txt">📄 Pobierz wynik</a>
+            <button class="example-btn" type="button" data-preview="07_pulapki">👀 Pokaż cały program</button>
+          </div>
+          <div class="example-target" id="target-07_pulapki"></div>
+        </div>
+      </section>
+
+      <section class="card lvl3" id="ciekawostki">
+        <span class="badge b3">🥇 POZIOM 3 · DLA DOCIEKLIWYCH</span>
+        <h2>13. Ciekawostki</h2>
+        <ul>
+          <li>
+            <strong>Ile jest placeholderów?</strong> Standard mówi tylko, że liczba jest <em>zdefiniowana przez implementację</em>.
+            W libstdc++ (GCC) jest ich 29, a <code>std::placeholders::_30</code> się nie kompiluje. Sprawdziłem. 🙃
+          </li>
+          <li>
+            <strong>Biblioteka rozpoznaje bind i placeholdery</strong> przez cechy typów:
+            <code>std::is_bind_expression_v&lt;T&gt;</code> i <code>std::is_placeholder_v&lt;T&gt;</code> (dla <code>_7</code> zwraca 7). Możesz je specjalizować dla własnych typów.
+          </li>
+          <li>
+            <strong>Lambda bez przechwyceń jest pusta</strong> (<code>std::is_empty_v</code> zwraca <code>true</code> w GCC, Clangu i MSVC). Wynik <code>std::bind(add, _1, 10)</code>
+            nie może być pusty, bo musi przechowywać wskaźnik na funkcję i liczbę 10.
+          </li>
+          <li>
+            <strong>Lambda bez przechwyceń zamienia się we wskaźnik na funkcję</strong>, więc można ją przekazać nawet do API w C.
+            Unarny plus wymusza konwersję: <code>auto f = +[](int x) { return x + 1; };</code> i teraz <code>f</code> ma typ <code>int(*)(int)</code>.
+          </li>
+          <li><strong>Lambdy są <code>constexpr</code></strong> od C++17, więc da się je wywołać w <code>static_assert</code>. <code>std::bind</code> stał się <code>constexpr</code> dopiero w C++20.</li>
+          <li><strong>Każda lambda ma unikalny typ.</strong> Dwie identycznie wyglądające lambdy to dwa różne typy: <code>std::is_same_v</code> zwraca <code>false</code>.</li>
+          <li><strong>Wynik binda też jest „generyczny”</strong>: jego <code>operator()</code> jest szablonem. <code>std::bind(generic_lambda, _1, '!')</code> da się wywołać z <code>int</code> i z <code>const char*</code>.</li>
+          <li><strong>clang-tidy</strong> ma regułę <code>modernize-avoid-bind</code>, która sama przepisuje <code>std::bind</code> na lambdy. Google (Abseil) w swoim „Tip of the Week #108” mówi wprost: <em>Avoid std::bind</em>.</li>
+        </ul>
+        <script type="text/plain" data-cpp>
+          int add(int a, int b) { return a + b; }
+
+          auto l = [](int x) { return add(x, 10); };
+          auto b = std::bind(add, _1, 10);
+
+          std::cout << std::boolalpha;
+          std::cout << "Lambda bez przechwycen nic nie przechowuje, bind musi trzymac wskaznik:\n";
+          std::cout << "  lambda pusta? " << std::is_empty_v<decltype(l)> << '\n';
+          std::cout << "  bind pusty?   " << std::is_empty_v<decltype(b)> << '\n';
+
+          int (*fn_ptr)(int) = l;                           // ✔ niejawna konwersja
+          auto plus_one = +[](int x) { return x + 1; };     // '+' wymusza wskaźnik na funkcję
+
+          std::cout << "Lambda bez przechwycen -> zwykly wskaznik na funkcje (bind tego nie umie):\n";
+          std::cout << "  fn_ptr(5) = " << fn_ptr(5) << ", plus_one(5) = " << plus_one(5) << '\n';
+          std::cout << "  typ plus_one to wskaznik? " << std::is_pointer_v<decltype(plus_one)> << '\n';
+        </script>
+        <script type="text/plain" data-out>
+          Lambda bez przechwycen nic nie przechowuje, bind musi trzymac wskaznik:
+            lambda pusta? true
+            bind pusty?   false
+          Lambda bez przechwycen -> zwykly wskaznik na funkcje (bind tego nie umie):
+            fn_ptr(5) = 15, plus_one(5) = 6
+            typ plus_one to wskaznik? true
+        </script>
+        <div class="example-box">
+          <span class="title">📂 examples/08_ciekawostki.cpp</span>
+          <div class="btn-row">
+            <a class="example-btn" href="examples/08_ciekawostki.cpp" download="08_ciekawostki.cpp">⬇️ Pobierz .cpp</a>
+            <a class="example-btn" href="expected/08_ciekawostki.txt" download="08_ciekawostki.txt">📄 Pobierz wynik</a>
+            <button class="example-btn" type="button" data-preview="08_ciekawostki">👀 Pokaż cały program</button>
+          </div>
+          <div class="example-target" id="target-08_ciekawostki"></div>
+        </div>
+      </section>
+
+      <section class="card lvl3" id="cpp23">
+        <span class="badge b3">🥇 POZIOM 3 · DLA DOCIEKLIWYCH</span>
+        <h2>14. Nowości z C++23</h2>
+        <h4><code>std::bind_back</code>: przyklej od końca</h4>
+        <script type="text/plain" data-cpp>
+          std::string decorate(const std::string& text, const std::string& left, const std::string& right);
+
+          auto in_stars = std::bind_back(decorate, "*~ ", " ~*");
+          in_stars("Maxwell");   // "*~ Maxwell ~*"
+        </script>
+        <h4>Rekurencyjna lambda: <code>this auto</code> (deducing this)</h4>
+        <p>Lambda nie zna swojej nazwy, więc do C++23 rekurencja wymagała <code>std::function</code> albo sztuczek. Teraz lambda dostaje samą siebie jako parametr:</p>
+        <script type="text/plain" data-cpp>
+          auto factorial = [](this auto const& self, int n) -> long long {
+              return n <= 1 ? 1 : n * self(n - 1);
+          };
+          factorial(10);   // 3628800
+        </script>
+        <h4><code>std::move_only_function</code></h4>
+        <script type="text/plain" data-cpp>
+          auto treasure = std::make_unique<int>(42);
+          std::move_only_function<int()> open = [p = std::move(treasure)] { return *p; };   // ✔
+        </script>
+        <p>
+          Plik <code>09_cpp23.cpp</code> ma zabezpieczenia <code>#if</code> z makrami <code>__cpp_lib_bind_back</code>, <code>__cpp_explicit_this_parameter</code>
+          i <code>__cpp_lib_move_only_function</code>. To <strong>makra testowania funkcjonalności</strong>, które przy okazji same w sobie są fajną ciekawostką:
+          program sprawdza w czasie kompilacji, co umie Twój kompilator.
+        </p>
+        <div class="example-box">
+          <span class="title">📂 examples/09_cpp23.cpp</span>
+          <div class="btn-row">
+            <a class="example-btn" href="examples/09_cpp23.cpp" download="09_cpp23.cpp">⬇️ Pobierz .cpp</a>
+            <a class="example-btn" href="expected/09_cpp23.txt" download="09_cpp23.txt">📄 Pobierz wynik</a>
+            <button class="example-btn" type="button" data-preview="09_cpp23">👀 Pokaż cały program</button>
+          </div>
+          <div class="example-target" id="target-09_cpp23"></div>
+        </div>
+      </section>
+
+      <section class="card lvl3" id="dlaczego">
+        <span class="badge b3">🥇 POZIOM 3 · DLA DOCIEKLIWYCH</span>
+        <h2>15. Skoro lambdy są lepsze, to dlaczego bind jeszcze żyje?</h2>
+        <ol>
+          <li><strong>Historia.</strong> W C++11 bind był jedynym sposobem na dwie rzeczy: <em>polimorficzny</em> obiekt funkcyjny (szablonowy <code>operator()</code>) i <em>przeniesienie</em> obiektu do środka. C++14 dodał generyczne lambdy i init-capture, i oba powody zniknęły. Scott Meyers ujął to tak (<em>Effective Modern C++</em>, Item 34): <strong>„Prefer lambdas to std::bind”</strong>.</li>
+          <li><strong>Stary kod.</strong> Miliony linii z czasów C++11 i Boosta. Trzeba umieć je czytać i bezpiecznie przepisywać.</li>
+          <li><strong>Krótkie przypadki.</strong> <code>bind_front(&amp;Klasa::metoda, this)</code> bywa po prostu krótsze od lambdy, gdy chcesz podać metodę z już ustawionym obiektem. Dlatego komitet dodał w C++20 <code>bind_front</code>, który nie ma placeholderów, nie ignoruje nadmiarowych argumentów i nie robi magii z zagnieżdżonymi bindami (<a href="https://wg21.link/p0356r5" target="_blank" rel="noopener noreferrer">P0356R5</a>).</li>
+        </ol>
+        <div class="maxwell-says">
+          <img src="https://media.tenor.com/qJRMLPlR3_8AAAAi/maxwell-cat.gif" alt="Maxwell" />
+          <div>
+            <span class="who">Maxwell o wydajności:</span>
+            Bind trzyma <strong>wskaźnik</strong> na funkcję i woła ją pośrednio. Kompilator musi najpierw udowodnić, dokąd ten wskaźnik prowadzi, żeby wstawić kod w miejscu wywołania.
+            Ciało lambdy jest częścią jej typu, więc wstawienie jest proste. W praktyce przy włączonej optymalizacji różnica często znika, ale lambda nigdy nie jest wolniejsza. Mierz, nie zgaduj!
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="sciaga">
+        <h2>16. 📝 Ściąga</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Chcę…</th><th><code>std::bind</code> / <code>bind_front</code></th><th>lambda</th></tr></thead>
+            <tbody>
+              <tr><td>przykleić 2. argument</td><td><code>bind(f, _1, 10)</code></td><td><code>[](auto x){ return f(x, 10); }</code></td></tr>
+              <tr><td>przykleić 1. argument</td><td><code>bind_front(f, 10)</code></td><td><code>[](auto x){ return f(10, x); }</code></td></tr>
+              <tr><td>zamienić kolejność</td><td><code>bind(f, _2, _1)</code></td><td><code>[](auto a, auto b){ return f(b, a); }</code></td></tr>
+              <tr><td>wywołać metodę na konkretnym obiekcie</td><td><code>bind_front(&amp;T::m, &amp;obj)</code></td><td><code>[&amp;obj](auto x){ return obj.m(x); }</code></td></tr>
+              <tr><td>wyciągnąć pole obiektu</td><td><code>bind(&amp;T::field, _1)</code> / <code>mem_fn(&amp;T::field)</code></td><td><code>[](const T&amp; obj){ return obj.field; }</code></td></tr>
+              <tr><td>referencję zamiast kopii</td><td><code>std::ref(x)</code>, <code>std::cref(x)</code></td><td><code>[&amp;x]</code></td></tr>
+              <tr><td>przenieść obiekt</td><td><code>bind(f, std::move(p))</code></td><td><code>[p = std::move(p)]</code></td></tr>
+              <tr><td>obsłużyć przeciążenia</td><td><code>static_cast&lt;R(*)(A)&gt;(f)</code></td><td><code>[](const auto&amp; x){ return f(x); }</code></td></tr>
+              <tr><td>przekazać wszystko dalej</td><td>—</td><td><code>[](auto&amp;&amp;... a){ return f(std::forward&lt;decltype(a)&gt;(a)...); }</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li>🥇 <strong>Domyślnie: lambda.</strong> Gdy chcesz tylko ustawić pierwszy argument funkcji albo obiekt (<code>this</code>) dla metody: <code>bind_front</code>. <code>std::bind</code>: tylko czytaj i przepisuj.</li>
+          <li>⚠️ Bind: argumenty liczone <strong>raz</strong>, <strong>kopiuje</strong>, <strong>ignoruje</strong> nadmiar, <strong>wywołuje</strong> zagnieżdżone bindy, nie lubi przeciążeń.</li>
+          <li>⚠️ Lambda: uważaj na <code>[&amp;]</code>, gdy lambda przeżyje zmienne, do których ma referencje (callback zapisany na później = wisząca referencja).</li>
+        </ul>
+        <p class="btn-row">
+          <a class="example-btn" href="SCIAGA.md" download="SCIAGA.md">⬇️ Pobierz ściągę (.md)</a>
+        </p>
+      </section>
+
+      <section class="card" id="zrodla">
+        <h2>17. 🔗 Źródła i dalsza lektura</h2>
+        <h4>Dokumentacja</h4>
+        <ul>
+          <li><a href="https://en.cppreference.com/cpp/utility/functional/bind" target="_blank" rel="noopener noreferrer">cppreference: std::bind</a></li>
+          <li><a href="https://en.cppreference.com/cpp/utility/functional/bind_front" target="_blank" rel="noopener noreferrer">cppreference: std::bind_front, std::bind_back</a></li>
+          <li><a href="https://en.cppreference.com/cpp/utility/functional/placeholders" target="_blank" rel="noopener noreferrer">cppreference: std::placeholders</a></li>
+          <li><a href="https://en.cppreference.com/cpp/utility/functional/is_bind_expression" target="_blank" rel="noopener noreferrer">cppreference: std::is_bind_expression</a></li>
+          <li><a href="https://en.cppreference.com/cpp/language/lambda" target="_blank" rel="noopener noreferrer">cppreference: wyrażenia lambda</a></li>
+          <li><a href="https://en.cppreference.com/cpp/utility/functional/mem_fn" target="_blank" rel="noopener noreferrer">cppreference: std::mem_fn</a></li>
+          <li><a href="https://en.cppreference.com/cpp/utility/functional/move_only_function" target="_blank" rel="noopener noreferrer">cppreference: std::move_only_function</a></li>
+        </ul>
+        <h4>Artykuły</h4>
+        <ul>
+          <li><a href="https://abseil.io/tips/108" target="_blank" rel="noopener noreferrer">Abseil Tip of the Week #108: Avoid std::bind</a>: dlaczego Google zakazuje binda</li>
+          <li><a href="https://www.cppstories.com/2020/05/lambdasadvantages.html/" target="_blank" rel="noopener noreferrer">C++ Stories: 5 Advantages of C++ Lambda Expressions</a></li>
+          <li><a href="https://clang.llvm.org/extra/clang-tidy/checks/modernize/avoid-bind.html" target="_blank" rel="noopener noreferrer">clang-tidy: modernize-avoid-bind</a></li>
+          <li>Scott Meyers, <em>Effective Modern C++</em> (O'Reilly 2014), Item 32 (init capture) i Item 34 (Prefer lambdas to std::bind)</li>
+        </ul>
+        <h4>Propozycje do standardu (dla hardkorów)</h4>
+        <ul>
+          <li><a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3649.html" target="_blank" rel="noopener noreferrer">N3649</a>: generyczne lambdy (C++14)</li>
+          <li><a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3648.html" target="_blank" rel="noopener noreferrer">N3648</a>: init-capture (C++14)</li>
+          <li><a href="https://wg21.link/p0356r5" target="_blank" rel="noopener noreferrer">P0356R5</a>: <code>std::bind_front</code> (C++20)</li>
+          <li><a href="https://wg21.link/p2387r3" target="_blank" rel="noopener noreferrer">P2387R3</a>: <code>std::bind_back</code> (C++23)</li>
+          <li><a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2021/p0847r7.html" target="_blank" rel="noopener noreferrer">P0847R7</a>: deducing this (C++23)</li>
+        </ul>
+        <p class="btn-row">
+          <a class="example-btn" href="references.md" download="references.md">⬇️ Pobierz listę źródeł (.md)</a>
+        </p>
+      </section>
+
+      <footer class="card">
+        <p><span class="blinking-star">★</span> Wszystkie przykłady sprawdzone: GCC 15, <code>-std=c++20 -Wall -Wextra -Wpedantic -Werror</code> <span class="blinking-star">★</span></p>
+        <p class="btn-row center">
+          <a class="example-btn" href="bind-vs-lambdy.zip" download="bind-vs-lambdy.zip">📦 Pobierz paczkę</a>
+          <a class="example-btn" href="#spis">⬆️ Do góry</a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

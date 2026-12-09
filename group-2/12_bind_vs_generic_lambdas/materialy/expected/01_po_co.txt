@@ -1,0 +1,4 @@
+funktor:            3
+std::bind:          3
+lambda:             3
+generyczna lambda:  3

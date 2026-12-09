@@ -1,0 +1,10 @@
+[F5] klik #1
+  INFO: przycisk wcisniety 1 raz
+  DEBUG: przycisk wcisniety 1 raz
+  Maxwell slyszy klik po raz 1
+[F5] klik #2
+  INFO: przycisk wcisniety 2 raz
+  DEBUG: przycisk wcisniety 2 raz
+  Maxwell slyszy klik po raz 2
+  parzysty klik!
+Suma w liczniku: 3
